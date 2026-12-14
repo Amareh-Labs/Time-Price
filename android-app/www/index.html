@@ -1,0 +1,2839 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Time Price | قیمت لحظه‌ای طلا، ارز و کریپتو</title>
+  
+  <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('./fonts/Vazirmatn-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('./fonts/Vazirmatn-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('./fonts/outfit-latin-400-normal.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('./fonts/outfit-latin-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-gradient: linear-gradient(135deg, #090d0a 0%, #121e15 50%, #050705 100%);
+      --card-bg: rgba(14, 23, 17, 0.68);
+      --btn-grad: linear-gradient(145deg, rgba(27, 58, 30, 0.45) 0%, rgba(10, 15, 12, 0.7) 100%);
+      --btn-active: linear-gradient(145deg, rgba(0, 255, 102, 0.28) 0%, rgba(12, 42, 22, 0.85) 100%);
+      --text-main: #ffffff;
+      --text-muted: #8c9c90;
+      --border-btn: rgba(0, 255, 102, 0.16);
+      --border-hover: rgba(0, 255, 102, 0.48);
+      --inner-shadow: rgba(255, 255, 255, 0.06);
+      --glow-color: rgba(0, 255, 102, 0.25);
+      --accent: #00ff66;
+      --accent-soft: rgba(0, 255, 102, 0.14);
+      --dot-color: #ffffff;
+      --input-bg: rgba(7, 12, 9, 0.72);
+      --danger: #ff4d5e;
+      --warn: #ff9f43;
+      --low: #ffd166;
+    }
+
+    html[data-theme="light"] {
+      --bg-gradient: linear-gradient(135deg, #f4fcf6 0%, #e8f7ed 50%, #f9fbf9 100%);
+      --card-bg: rgba(255, 255, 255, 0.75);
+      --btn-grad: linear-gradient(145deg, rgba(220, 247, 228, 0.68) 0%, rgba(240, 244, 241, 0.88) 100%);
+      --btn-active: linear-gradient(145deg, rgba(0, 204, 71, 0.25) 0%, rgba(210, 246, 221, 0.95) 100%);
+      --text-main: #1c2e21;
+      --text-muted: #5a7060;
+      --border-btn: rgba(0, 204, 71, 0.24);
+      --border-hover: rgba(0, 204, 71, 0.55);
+      --inner-shadow: rgba(255, 255, 255, 0.7);
+      --glow-color: rgba(0, 204, 71, 0.18);
+      --accent: #00b840;
+      --accent-soft: rgba(0, 204, 71, 0.12);
+      --dot-color: #00cc47;
+      --input-bg: rgba(255, 255, 255, 0.9);
+      --danger: #e03142;
+      --warn: #e67e22;
+      --low: #d49b00;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    .mouse-glow {
+      position: fixed;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(0, 255, 102, 0.12) 0%, rgba(0, 255, 102, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 18px 15px 100px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header matching Hyper IP */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-text {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .liquid-btn {
+      background: var(--btn-grad);
+      border: 1px solid var(--border-btn);
+      border-radius: 20px;
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.22s ease;
+      box-shadow: inset 0 2px 4px var(--inner-shadow), 0 4px 12px rgba(0, 0, 0, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .liquid-btn:hover, .liquid-btn:active {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+      box-shadow: inset 0 1px 2px var(--inner-shadow), 0 0 12px var(--glow-color);
+    }
+
+    .liquid-btn.active {
+      background: var(--btn-active);
+      border-color: var(--border-hover);
+      box-shadow: inset 0 1px 2px var(--inner-shadow), 0 0 12px var(--glow-color);
+    }
+
+    .btn-icon { width: 34px; height: 34px; border-radius: 50%; }
+    .btn-pill { padding: 7px 12px; font-size: 12px; font-weight: 700; border-radius: 16px; }
+    .btn-primary-full {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 16px;
+      background: var(--btn-active);
+      border-color: var(--border-hover);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--dot-color);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--dot-color);
+    }
+
+    .spinning-logo {
+      animation: constant-spin 3.2s linear infinite;
+    }
+    .spin-once {
+      animation: constant-spin 0.8s linear infinite;
+    }
+    @keyframes constant-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    .liquid-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-btn);
+      border-radius: 18px;
+      padding: 15px 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 2px var(--inner-shadow), 0 6px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Symmetric Hero Row matching Hyper IP dynamic-row */
+    .dynamic-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin: 2px 0;
+    }
+
+    .side-box {
+      min-height: 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .side-box:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 12px var(--glow-color);
+    }
+
+    .side-title { font-size: 10px; color: var(--text-muted); margin-bottom: 3px; }
+    .side-value { font-size: 12px; font-weight: 700; line-height: 1.3; }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 4px;
+    }
+    .status-dot.on { background: #00ff66; box-shadow: 0 0 8px #00ff66; }
+    .status-dot.off { background: #ff4d5e; box-shadow: 0 0 8px #ff4d5e; }
+
+    .orb-circle {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 2px solid var(--border-hover);
+      box-shadow: 0 0 20px var(--glow-color), inset 0 2px 6px var(--inner-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .orb-clock {
+      font-size: 15px;
+      font-weight: 700;
+      direction: ltr;
+      letter-spacing: 0.4px;
+    }
+    .orb-sub {
+      font-size: 9px;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .info-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 9px 10px;
+    }
+    .card-title { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
+    .card-value { font-size: 12px; font-weight: 700; }
+
+    /* Fixed Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      background: rgba(8, 13, 9, 0.94);
+      border-top: 1px solid var(--border-btn);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      justify-content: center;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.35);
+    }
+    html[data-theme="light"] .bottom-nav {
+      background: rgba(244, 252, 246, 0.95);
+    }
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 520px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .tab-btn {
+      padding: 7px 2px;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .tab-ico {
+      font-size: 15px;
+      line-height: 1;
+    }
+    .cat-grid-2rows {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .cat-grid-2rows .chip {
+      width: 100%;
+      text-align: center;
+      padding: 8px 4px;
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chips-grid-2rows {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .chips-grid-2rows .chip {
+      width: 100%;
+      text-align: center;
+      padding: 7px 3px;
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+    .calc-result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .calc-result-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-btn);
+      border-radius: 13px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    html[data-theme="light"] .calc-result-box {
+      background: rgba(0, 204, 71, 0.06);
+    }
+    .calc-result-label { font-size: 10.5px; color: var(--text-muted); }
+    .calc-result-val { font-size: 13px; font-weight: 700; color: var(--accent); direction: ltr; text-align: right; }
+
+    .cat-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .cat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border-btn);
+    }
+
+    .price-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .price-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 15px;
+    }
+    .price-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .price-row-bot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-btn);
+    }
+    .price-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .price-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .price-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.4;
+    }
+    .src-tag {
+      font-size: 9.5px;
+      padding: 2px 7px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Filter chips */
+    .chips-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chips-scroll::-webkit-scrollbar { display: none; }
+
+    .chip {
+      white-space: nowrap;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 14px;
+    }
+
+    .range-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .glass-input, .glass-select {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border-btn);
+      border-radius: 12px;
+      color: var(--text-main);
+      padding: 8px 10px;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .glass-input:focus, .glass-select:focus {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 8px var(--glow-color);
+    }
+
+    /* Event Cards */
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .day-divider {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 8px 6px 2px;
+    }
+
+    .event-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: border-color 0.2s ease;
+    }
+    .event-card.imp-High { border-right: 3px solid var(--danger); }
+    .event-card.imp-Medium { border-right: 3px solid var(--warn); }
+    .event-card.imp-Low { border-right: 3px solid var(--low); }
+    .event-card.imp-Holiday { border-right: 3px solid #9aa5a0; }
+
+    .ev-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ev-curr {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .ev-time {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      direction: ltr;
+    }
+    .ev-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.75;
+    }
+    .ev-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-High { background: rgba(255, 77, 94, 0.16); color: #ff7b88; }
+    .badge-Medium { background: rgba(255, 159, 67, 0.16); color: #ffb36b; }
+    .badge-Low { background: rgba(255, 209, 102, 0.16); color: #ffe08a; }
+    .badge-Holiday { background: rgba(154, 165, 160, 0.16); color: #b7c2bd; }
+
+    .ev-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border-btn);
+    }
+    .metric-box {
+      background: var(--input-bg);
+      border-radius: 10px;
+      padding: 5px 7px;
+      text-align: center;
+    }
+    .metric-label { font-size: 9px; color: var(--text-muted); display: block; }
+    .metric-val { font-size: 11px; font-weight: 700; direction: ltr; display: block; margin-top: 1px; }
+    .val-better { color: #00ff66; }
+    .val-worse { color: #ff4d5e; }
+
+    /* Form grids for Session & Settings */
+    .form-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-grid .chip {
+      flex: 1 1 auto;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #00cc47;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0, 204, 71, 0.35);
+      z-index: 9999;
+      transition: opacity 0.25s ease;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.loading {
+      background: rgba(14, 34, 22, 0.96);
+      border: 1px solid rgba(0, 255, 102, 0.55);
+      color: #caffdd;
+    }
+    .btn-busy {
+      opacity: 0.72 !important;
+      pointer-events: none;
+      cursor: wait;
+    }
+    .notif-badge-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 99px;
+      background: #ff4d5e;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      box-shadow: 0 2px 6px rgba(255,77,94,0.5);
+    }
+
+    /* 3-Stage Animated Splash Screen: Clock -> Chart -> Time Price */
+    #app-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 38%, #102a19 0%, #070c09 68%, #030503 100%);
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+      padding: 24px;
+      direction: ltr;
+    }
+    #app-splash.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-stage {
+      position: relative;
+      width: 180px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .splash-clock {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      animation: splashClockIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .splash-ring {
+      stroke-dasharray: 290;
+      stroke-dashoffset: 290;
+      animation: drawDash 0.8s ease-out forwards;
+    }
+    .splash-hand-min {
+      transform-origin: 50px 50px;
+      animation: sweepMin 1.3s cubic-bezier(0.3, 0.9, 0.3, 1) forwards;
+    }
+    .splash-hand-hr {
+      transform-origin: 50px 50px;
+      animation: sweepHr 1.2s ease-out forwards;
+    }
+    .splash-chart {
+      position: absolute;
+      width: 176px;
+      height: 92px;
+      bottom: 4px;
+      opacity: 0;
+      animation: splashChartIn 0.75s ease-out 0.65s forwards;
+    }
+    .splash-chart-line {
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      animation: drawDash 0.85s ease-out 0.72s forwards;
+    }
+    .splash-candle {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      transform: scaleY(0);
+      animation: candleGrow 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .splash-wordmark {
+      margin-top: 10px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+      filter: blur(6px);
+      animation: wordmarkReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.25s forwards;
+    }
+    .splash-title {
+      font-family: 'Outfit', 'Segoe UI', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      background: linear-gradient(120deg, #ffffff 10%, #00ff66 55%, #b8ffd6 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 28px rgba(0, 255, 102, 0.28);
+    }
+    .splash-sub {
+      font-family: 'Outfit', 'Segoe UI', sans-serif;
+      font-size: 10.5px;
+      letter-spacing: 2.8px;
+      color: #8c9c90;
+      margin-top: 4px;
+    }
+    .splash-status {
+      margin-top: 22px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 11.5px;
+      color: #a8c7b2;
+      opacity: 0;
+      animation: fadeSimple 0.5s ease 1.5s forwards;
+      direction: rtl;
+    }
+    @keyframes drawDash { to { stroke-dashoffset: 0; } }
+    @keyframes splashClockIn {
+      from { opacity: 0; transform: scale(0.72) rotate(-25deg); }
+      to { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes sweepMin {
+      from { transform: rotate(-160deg); }
+      to { transform: rotate(24deg); }
+    }
+    @keyframes sweepHr {
+      from { transform: rotate(-60deg); }
+      to { transform: rotate(105deg); }
+    }
+    @keyframes splashChartIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes candleGrow {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+    @keyframes wordmarkReveal {
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes fadeSimple { to { opacity: 1; } }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 5, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 9998;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- Animated Intro Splash: Clock -> Chart -> Time Price -->
+  <div id="app-splash">
+    <div class="splash-stage">
+      <svg class="splash-clock" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="44" stroke="rgba(0,255,102,0.16)" stroke-width="3"/>
+        <circle class="splash-ring" cx="50" cy="50" r="44" stroke="#00ff66" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="34" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="3 5"/>
+        <line class="splash-hand-hr" x1="50" y1="50" x2="50" y2="27" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <line class="splash-hand-min" x1="50" y1="50" x2="50" y2="17" stroke="#00ff66" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="4.5" fill="#00ff66"/>
+      </svg>
+
+      <svg class="splash-chart" viewBox="0 0 180 90" fill="none">
+        <defs>
+          <linearGradient id="splashChartGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(0,255,102,0.34)"/>
+            <stop offset="100%" stop-color="rgba(0,255,102,0)"/>
+          </linearGradient>
+        </defs>
+        <rect class="splash-candle" x="18" y="54" width="8" height="24" rx="2" fill="rgba(0,255,102,0.35)" style="animation-delay:0.75s;"/>
+        <rect class="splash-candle" x="42" y="42" width="8" height="36" rx="2" fill="rgba(0,255,102,0.45)" style="animation-delay:0.85s;"/>
+        <rect class="splash-candle" x="66" y="48" width="8" height="30" rx="2" fill="rgba(255,77,94,0.45)" style="animation-delay:0.95s;"/>
+        <rect class="splash-candle" x="90" y="30" width="8" height="48" rx="2" fill="rgba(0,255,102,0.6)" style="animation-delay:1.05s;"/>
+        <rect class="splash-candle" x="114" y="22" width="8" height="56" rx="2" fill="rgba(0,255,102,0.72)" style="animation-delay:1.15s;"/>
+        <rect class="splash-candle" x="138" y="10" width="8" height="68" rx="2" fill="#00ff66" style="animation-delay:1.25s;"/>
+        <path class="splash-chart-line" d="M12 68 L44 46 L70 54 L96 32 L120 26 L154 8 L168 12" stroke="#00ff66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="splash-wordmark">
+      <div class="splash-title">TIME PRICE</div>
+      <div class="splash-sub">GOLD • FX • CRYPTO • CALENDAR</div>
+    </div>
+    <div class="splash-status" id="splash-status-txt">⏳ در حال اتصال و دریافت نرخ‌های زنده...</div>
+  </div>
+
+  <div class="mouse-glow" id="mouseGlow"></div>
+
+  <div class="app">
+    <!-- In-App Update Notification Banner (shown when newer APK version exists in DB) -->
+    <div id="update-banner" class="liquid-card hidden" style="margin-bottom:10px;border-color:rgba(0,255,102,0.55);background:linear-gradient(135deg, rgba(0,255,102,0.16), rgba(12,24,16,0.92));">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div>
+          <div style="font-size:12.5px;font-weight:700;color:#00ff66;" id="update-banner-title">🚀 نسخه جدید Time Price منتشر شد!</div>
+          <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;" id="update-banner-notes"></div>
+        </div>
+        <button type="button" id="update-banner-close" class="liquid-btn chip" style="padding:4px 8px;font-size:10px;">✕</button>
+      </div>
+      <a id="update-banner-link" href="https://t.me/Trade_CalenderBOT?start=app" target="_blank" rel="noopener" class="liquid-btn btn-primary-full" style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;">📥 دریافت و نصب نسخه جدید از ربات</a>
+    </div>
+
+    <!-- Header matching Hyper IP -->
+    <div class="header">
+      <div class="controls">
+        <button class="btn-icon liquid-btn" id="theme-toggle" title="تغییر تم">
+          <span class="dot"></span>
+        </button>
+        <button class="btn-icon liquid-btn" id="refresh-btn" title="همگام‌سازی">
+          <svg id="refresh-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+          </svg>
+        </button>
+        <button class="btn-icon liquid-btn" id="notif-btn" title="مرکز اعلان‌های اپلیکیشن" style="position:relative;">
+          <span>🔔</span>
+          <span id="notif-badge" class="notif-badge-dot hidden">0</span>
+        </button>
+        <span id="sync-badge" class="ev-badge badge-Holiday" style="font-size:10px;cursor:pointer;" title="وضعیت اتصال و همگام‌سازی">⏳ در حال اتصال</span>
+      </div>
+
+      <div class="brand">
+        <span class="brand-text">Time Price</span>
+        <svg class="spinning-logo" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="url(#logoGrad)" stroke-width="2.5"/>
+          <path d="M12 2a10 10 0 0 1 10 10" stroke="#00ff66" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="4" fill="#00ff66"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1b3a1e"/>
+              <stop offset="100%" stop-color="#000000"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Symmetric Dynamic Hero Row (Session | Live Clock Orb | Next News) -->
+    <div class="dynamic-row">
+      <div class="side-box liquid-card" id="hero-session-box">
+        <span class="side-title">سشن معاملاتی</span>
+        <span class="side-value" id="hero-session-val">خاموش</span>
+        <span class="status-dot off" id="hero-session-dot"></span>
+      </div>
+
+      <div class="orb-circle">
+        <span class="orb-clock" id="live-clock">--:--:--</span>
+        <span class="orb-sub" id="live-tz">Asia/Tehran</span>
+      </div>
+
+      <div class="side-box liquid-card" id="hero-next-box">
+        <span class="side-title">خبر بعدی</span>
+        <span class="side-value" id="hero-next-val">---</span>
+        <span class="status-dot on" id="hero-next-dot"></span>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="info-grid">
+      <div class="info-card liquid-card">
+        <span class="card-title">اخبار امروز (فیلترشده)</span>
+        <span class="card-value" id="summary-today-count">0 خبر</span>
+      </div>
+      <div class="info-card liquid-card">
+        <span class="card-title">بازه سشن من</span>
+        <span class="card-value" id="summary-session-window">تنظیم نشده</span>
+      </div>
+    </div>
+
+    <!-- TAB 1: CALENDAR -->
+    <section id="tab-calendar" class="form-section hidden">
+      <div class="chips-grid-2rows" id="mode-chips">
+        <button class="liquid-btn chip" data-mode="yesterday">⏪ دیروز</button>
+        <button class="liquid-btn chip active" data-mode="today">📅 امروز</button>
+        <button class="liquid-btn chip" data-mode="tomorrow">📆 فردا</button>
+        <button class="liquid-btn chip" data-mode="upcoming">⏭️ پیش‌رو</button>
+        <button class="liquid-btn chip" data-mode="week">🗓 این هفته</button>
+        <button class="liquid-btn chip" data-mode="nextweek">⏩ هفته بعد</button>
+        <button class="liquid-btn chip" data-mode="range" style="grid-column: span 2;">📆 انتخاب بازه دلخواه</button>
+      </div>
+
+      <div id="custom-range-card" class="liquid-card hidden">
+        <div class="range-box">
+          <div>
+            <label class="field-label">از تاریخ (میلادی)</label>
+            <input type="date" id="range-start" class="glass-input" />
+          </div>
+          <div>
+            <label class="field-label">تا تاریخ (میلادی)</label>
+            <input type="date" id="range-end" class="glass-input" />
+          </div>
+          <button id="apply-range-btn" class="liquid-btn btn-pill active">نمایش</button>
+        </div>
+      </div>
+
+      <input type="text" id="search-input" class="glass-input" placeholder="🔍 جستجوی نام خبر یا ارز (مثلاً CPI، USD، طلا)..." />
+
+      <div id="events-container" class="events-list">
+        <div class="liquid-card empty-state">در حال دریافت اخبار اقتصادی... ⏳</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE MARKET PRICES (2-row categories + Quick Symbol Picker, zero long scrolling) -->
+    <section id="tab-prices" class="form-section">
+      <div class="cat-grid-2rows" id="price-cat-chips">
+        <button class="liquid-btn chip active" data-pcat="tgju">🥇 طلا و سکه</button>
+        <button class="liquid-btn chip" data-pcat="forex">💱 فارکس</button>
+        <button class="liquid-btn chip" data-pcat="selected">⭐ لیست من</button>
+        <button class="liquid-btn chip" data-pcat="nobitex_irr">🇮🇷 رمزارز تومانی</button>
+        <button class="liquid-btn chip" data-pcat="crypto_usdt">🪙 تتر</button>
+        <button class="liquid-btn chip" data-pcat="stocks">📈 سهام</button>
+      </div>
+
+      <div class="row-2" style="gap:8px;">
+        <input type="text" id="price-search-input" class="glass-input" placeholder="🔍 جستجوی نماد (طلا، دلار، BTC...)" />
+        <select id="price-quick-jump" class="glass-select">
+          <option value="">⚡ انتخاب مستقیم نماد / همه</option>
+          <option value="__all__">🌐 نمایش همه دسته‌ها</option>
+        </select>
+      </div>
+
+      <div id="prices-container" class="price-grid">
+        <div class="liquid-card empty-state">در حال دریافت قیمت‌های زنده... ⏳</div>
+      </div>
+
+      <div class="liquid-card form-section" style="margin-top:6px;">
+        <div class="toggle-row">
+          <div>
+            <div style="font-size:13px;font-weight:700;">⚙️ تنظیمات گزارش خودکار قیمت</div>
+            <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">ارسال دقیق رأس ساعت (:۰۰) بدون شلوغ شدن چت</div>
+          </div>
+          <button id="price-enable-btn" class="liquid-btn btn-pill">خاموش</button>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label class="field-label">⏱ هر چند ساعت (رأس ساعت)</label>
+            <select id="price-interval-sel" class="glass-select">
+              <option value="1">رأس هر ۱ ساعت</option>
+              <option value="2">رأس هر ۲ ساعت</option>
+              <option value="3">رأس هر ۳ ساعت</option>
+              <option value="4">رأس هر ۴ ساعت</option>
+              <option value="6">رأس هر ۶ ساعت</option>
+              <option value="12">رأس هر ۱۲ ساعت</option>
+              <option value="24">رأس هر ۲۴ ساعت</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">🧹 روش ضدشلوغی پیام</label>
+            <select id="price-mode-sel" class="glass-select">
+              <option value="replace">ارسال جدید + حذف قبلی</option>
+              <option value="edit">فقط ویرایش پیام قبلی</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <button id="save-prices-btn" class="liquid-btn btn-primary-full">💾 ذخیره در ربات</button>
+          <button id="send-prices-now-btn" class="liquid-btn btn-pill" style="width:100%;">📤 ارسال الان در ربات</button>
+        </div>
+      </div>
+
+      <div class="liquid-card form-section" style="margin-top:8px;">
+        <div style="font-size:13px;font-weight:700;">🎯 هشدار رسیدن به قیمت دلخواه</div>
+        <div style="font-size:10.5px;color:var(--text-muted);">وقتی قیمت نماد به عدد هدف رسید، ربات همان لحظه پیام می‌دهد (و داخل اپ هم زنگ می‌زند)</div>
+        <div class="row-2">
+          <div>
+            <label class="field-label">نماد بازار</label>
+            <select id="alert-symbol-sel" class="glass-select"></select>
+          </div>
+          <div>
+            <label class="field-label">شرط هشدار</label>
+            <select id="alert-cond-sel" class="glass-select">
+              <option value="above">📈 عبور از سقف (≥)</option>
+              <option value="below">📉 افت به کف (≤)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2" style="align-items:end;">
+          <div>
+            <label class="field-label" id="alert-target-label">قیمت هدف</label>
+            <input type="number" step="any" id="alert-target-input" class="glass-input" placeholder="مثال: 95000" />
+          </div>
+          <button id="add-price-alert-btn" class="liquid-btn btn-primary-full">➕ ثبت هشدار قیمت</button>
+        </div>
+        <div id="price-alerts-list" class="form-section" style="gap:8px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRADING SESSION -->
+    <section id="tab-session" class="form-section hidden">
+      <div class="liquid-card form-section">
+        <div class="toggle-row">
+          <div>
+            <div style="font-size:13px;font-weight:700;">🕒 وضعیت سشن معاملاتی</div>
+            <div style="font-size:10px;color:var(--text-muted);">ارسال هشدار قبل از شروع و پایان تایم ترید</div>
+          </div>
+          <button id="sess-enable-btn" class="liquid-btn btn-pill">خاموش</button>
+        </div>
+
+        <div>
+          <label class="field-label">🏷 نام سشن شما</label>
+          <input type="text" id="sess-name" class="glass-input" placeholder="مثلاً سشن لندن و طلا" />
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label class="field-label">🟢 ساعت شروع معامله</label>
+            <input type="time" id="sess-start" class="glass-input" />
+          </div>
+          <div>
+            <label class="field-label">🔴 ساعت پایان معامله</label>
+            <input type="time" id="sess-end" class="glass-input" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label class="field-label">🔔 هشدار قبل شروع (دقیقه)</label>
+            <input type="number" id="sess-pre-start" min="0" max="240" class="glass-input" />
+          </div>
+          <div>
+            <label class="field-label">🏁 هشدار قبل پایان (دقیقه)</label>
+            <input type="number" id="sess-pre-end" min="0" max="240" class="glass-input" />
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">⚡ سشن‌های آماده (تبدیل خودکار به تایم‌زون شما)</label>
+          <div class="pill-grid" id="sess-presets-grid"></div>
+        </div>
+
+        <div>
+          <label class="field-label">📅 روزهای فعال هفته</label>
+          <div class="pill-grid" id="sess-days-grid"></div>
+        </div>
+
+        <button id="save-session-btn" class="liquid-btn btn-primary-full">💾 ذخیره سشن معاملاتی</button>
+      </div>
+    </section>
+
+    <!-- TAB: FINANCIAL TOOLS & CALCULATORS -->
+    <section id="tab-tools" class="form-section hidden">
+      <!-- 1. Multi-Asset Live Converter -->
+      <div class="liquid-card form-section">
+        <div style="font-size:13.5px;font-weight:700;">🔄 مبدل لحظه‌ای طلا، ارز و کریپتو</div>
+        <div style="font-size:11px;color:var(--text-muted);">محاسبه آنی ارزش دارایی به تومان، دلار، طلا و تتر با نرخ همان لحظه</div>
+        <div class="row-2">
+          <div>
+            <label class="field-label">مقدار دارایی</label>
+            <input type="number" step="any" id="conv-amount" class="glass-input" value="1" min="0" />
+          </div>
+          <div>
+            <label class="field-label">واحد مبدا</label>
+            <select id="conv-asset" class="glass-select">
+              <option value="usd">💵 دلار آزاد آمریکا</option>
+              <option value="usdt">💎 تتر تومانی (USDT)</option>
+              <option value="gold18">🥇 طلای ۱۸ عیار (گرم)</option>
+              <option value="gold24">👑 طلای ۲۴ عیار (گرم)</option>
+              <option value="mesghal">⚖️ مثقال طلا</option>
+              <option value="seke">🪙 سکه امامی</option>
+              <option value="nim">🌗 نیم‌سکه</option>
+              <option value="rob">Quarter ربع‌سکه</option>
+              <option value="eur">🇪🇺 یورو آزاد</option>
+              <option value="btc">₿ بیت‌کوین (BTC)</option>
+              <option value="eth">🔷 اتریوم (ETH)</option>
+              <option value="xau">🌍 انس جهانی طلا</option>
+              <option value="toman">🇮🇷 تومان ایران</option>
+            </select>
+          </div>
+        </div>
+        <div class="pill-grid">
+          <button type="button" class="liquid-btn chip" data-camt="1">۱</button>
+          <button type="button" class="liquid-btn chip" data-camt="10">۱۰</button>
+          <button type="button" class="liquid-btn chip" data-camt="100">۱۰۰</button>
+          <button type="button" class="liquid-btn chip" data-camt="1000">۱٬۰۰۰</button>
+          <button type="button" class="liquid-btn chip" data-camt="10000000">۱۰ میلیون</button>
+        </div>
+        <div class="calc-result-grid" id="conv-results">
+          <div class="calc-result-box"><span class="calc-result-label">🇮🇷 معادل تومانی</span><span class="calc-result-val" id="conv-res-toman">—</span></div>
+          <div class="calc-result-box"><span class="calc-result-label">💵 معادل دلاری</span><span class="calc-result-val" id="conv-res-usd">—</span></div>
+          <div class="calc-result-box"><span class="calc-result-label">🥇 معادل طلای ۱۸ عیار</span><span class="calc-result-val" id="conv-res-g18">—</span></div>
+          <div class="calc-result-box"><span class="calc-result-label">💎 معادل تتر (USDT)</span><span class="calc-result-val" id="conv-res-usdt">—</span></div>
+        </div>
+      </div>
+
+      <!-- 2. Gold Jewelry / Craft Calculator -->
+      <div class="liquid-card form-section">
+        <div style="font-size:13.5px;font-weight:700;">💍 ماشین‌حساب خرید طلای زینتی و آبشده</div>
+        <div style="font-size:11px;color:var(--text-muted);">بر مبنای نرخ لحظه‌ای طلای ۱۸ عیار (<span id="gold-calc-live-rate">—</span>)</div>
+        <div class="row-2">
+          <div>
+            <label class="field-label">وزن طلا (گرم)</label>
+            <input type="number" step="any" id="gold-weight" class="glass-input" value="5" min="0" />
+          </div>
+          <div>
+            <label class="field-label">اجرت ساخت (%)</label>
+            <input type="number" step="any" id="gold-wage" class="glass-input" value="12" min="0" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label class="field-label">سود فروش (%)</label>
+            <input type="number" step="any" id="gold-profit" class="glass-input" value="7" min="0" />
+          </div>
+          <div>
+            <label class="field-label">مالیات اجرت و سود (%)</label>
+            <input type="number" step="any" id="gold-tax" class="glass-input" value="10" min="0" />
+          </div>
+        </div>
+        <div class="pill-grid">
+          <button type="button" class="liquid-btn chip" id="gold-preset-new">💍 طلای نو (۱۲٪+۷٪+۱۰٪)</button>
+          <button type="button" class="liquid-btn chip" id="gold-preset-used">♻️ دست‌دوم / آبشده (۰٪ اجرت)</button>
+        </div>
+        <div class="calc-result-grid">
+          <div class="calc-result-box"><span class="calc-result-label">ارزش خام طلا</span><span class="calc-result-val" id="gold-res-raw">—</span></div>
+          <div class="calc-result-box"><span class="calc-result-label">اجرت + سود + مالیات</span><span class="calc-result-val" id="gold-res-extra">—</span></div>
+        </div>
+        <div class="calc-result-box" style="border-color:var(--border-hover);">
+          <span class="calc-result-label">💰 جمع کل قابل پرداخت</span>
+          <span class="calc-result-val" style="font-size:15px;" id="gold-res-total">—</span>
+        </div>
+      </div>
+
+      <!-- 3. Live Coin Bubble & USDT/USD Spread Radar -->
+      <div class="liquid-card form-section">
+        <div style="font-size:13.5px;font-weight:700;">🫧 رادار حباب سکه و اختلاف دلارِ تتر</div>
+        <div class="calc-result-grid">
+          <div class="calc-result-box">
+            <span class="calc-result-label">🪙 حباب سکه امامی</span>
+            <span class="calc-result-val" id="bubble-coin-val">—</span>
+          </div>
+          <div class="calc-result-box">
+            <span class="calc-result-label">💎 اختلاف تتر با دلار آزاد</span>
+            <span class="calc-result-val" id="spread-usdt-val">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: SETTINGS -->
+    <section id="tab-settings" class="form-section hidden">
+      <!-- Bot Sync Card -->
+      <div class="liquid-card form-section" id="bot-sync-card">
+        <div class="toggle-row">
+          <div>
+            <div style="font-size:13px;font-weight:700;">🔗 همگام‌سازی یکپارچه با ربات تلگرام</div>
+            <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;" id="bot-sync-desc">در حال بررسی وضعیت اتصال...</div>
+          </div>
+          <span id="bot-sync-pill" class="ev-badge badge-Medium">مستقل</span>
+        </div>
+
+        <div id="bot-link-form" class="form-section" style="gap:8px;">
+          <div style="font-size:11px;color:var(--text-muted);line-height:1.7;">
+            برای یکی کردن لیست قیمت‌های کاستوم، سشن و هشدارها بین این اپلیکیشن و ربات <code>@Trade_CalenderBOT</code>، در ربات دستور <code>/app</code> را بزنید و کد اتصال ۶–۸ کاراکتری را اینجا وارد کنید:
+          </div>
+          <div class="row-2" style="align-items:end;">
+            <div>
+              <label class="field-label">🔑 کد اتصال ربات</label>
+              <input type="text" id="bot-link-code-input" class="glass-input" placeholder="مثال: TP4829AB" style="direction:ltr;text-align:center;font-weight:700;letter-spacing:1.5px;" />
+            </div>
+            <button type="button" id="bot-link-submit-btn" class="liquid-btn btn-primary-full">🔗 اتصال و همگام‌سازی</button>
+          </div>
+          <a href="https://t.me/Trade_CalenderBOT" target="_blank" rel="noopener" class="liquid-btn chip" style="display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;width:100%;font-weight:700;">🤖 ورود مستقیم به ربات برای دریافت کد (@Trade_CalenderBOT)</a>
+        </div>
+
+        <div id="bot-linked-box" class="hidden form-section" style="gap:8px;">
+          <div style="font-size:11.5px;color:var(--accent);">✅ حساب اپلیکیشن با ربات تلگرام شما کاملاً همگام است.</div>
+          <button type="button" id="bot-unlink-btn" class="liquid-btn chip" style="width:100%;">🔓 جدا کردن از اکانت تلگرام</button>
+        </div>
+      </div>
+      <div class="liquid-card form-section">
+        <div>
+          <label class="field-label">💱 ارزهای انتخاب‌شده</label>
+          <div class="pill-grid" id="set-currencies-grid"></div>
+          <div class="pill-grid" style="margin-top:6px;">
+            <button type="button" class="liquid-btn chip" id="curr-all-btn">✅ همه</button>
+            <button type="button" class="liquid-btn chip" id="curr-majors-btn">⭐ ارزهای اصلی</button>
+            <button type="button" class="liquid-btn chip" id="curr-none-btn">🗑 هیچ‌کدام</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">🔥 درجه اهمیت اخبار</label>
+          <div class="pill-grid" id="set-impacts-grid"></div>
+          <div class="pill-grid" style="margin-top:6px;">
+            <button type="button" class="liquid-btn chip" id="imp-high-btn">🔴 فقط قرمز</button>
+            <button type="button" class="liquid-btn chip" id="imp-hm-btn">🔥 قرمز + نارنجی</button>
+            <button type="button" class="liquid-btn chip" id="imp-all-btn">🌐 همه</button>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div style="font-size:12px;font-weight:700;">⏰ گزارش خودکار روزانه</div>
+            <div style="font-size:10px;color:var(--text-muted);">ارسال تمام اخبار روز رأس ساعت مشخص</div>
+          </div>
+          <button id="set-daily-toggle" class="liquid-btn btn-pill">فعال</button>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label class="field-label">🕒 ساعت گزارش روزانه</label>
+            <input type="time" id="set-daily-time" class="glass-input" />
+          </div>
+          <div>
+            <label class="field-label">🔔 یادآور قبل خبر (دقیقه)</label>
+            <input type="number" id="set-rem-min" min="1" max="240" class="glass-input" />
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div style="font-size:12px;font-weight:700;">🔔 یادآور قبل از خبر</div>
+            <div style="font-size:10px;color:var(--text-muted);">هشدار قبل از انتشار اخبار فیلترشده</div>
+          </div>
+          <button id="set-rem-toggle" class="liquid-btn btn-pill">فعال</button>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div style="font-size:12px;font-weight:700;">📢 نتیجه لحظه‌ای خبر (Actual)</div>
+            <div style="font-size:10px;color:var(--text-muted);">ارسال عدد واقعی و جهت تاثیر بلافاصله پس از انتشار</div>
+          </div>
+          <button id="set-actual-toggle" class="liquid-btn btn-pill">فعال</button>
+        </div>
+
+        <div>
+          <label class="field-label">🌐 منطقه زمانی (Timezone)</label>
+          <select id="set-timezone" class="glass-select">
+            <option value="Asia/Tehran">🇮🇷 تهران (Asia/Tehran)</option>
+            <option value="Asia/Dubai">🇦🇪 دبی (Asia/Dubai)</option>
+            <option value="Europe/London">🇬🇧 لندن (Europe/London)</option>
+            <option value="Europe/Berlin">🇩🇪 برلین (Europe/Berlin)</option>
+            <option value="America/New_York">🇺🇸 نیویورک (America/New_York)</option>
+            <option value="Asia/Tokyo">🇯🇵 توکیو (Asia/Tokyo)</option>
+            <option value="UTC">🌍 UTC</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label">📩 محل دریافت اعلان‌ها (خبر، سشن، قیمت و هشدار)</label>
+          <div class="pill-grid" id="set-notify-channel-grid">
+            <button type="button" class="liquid-btn chip" data-notify-ch="bot">🤖 فقط ربات</button>
+            <button type="button" class="liquid-btn chip" data-notify-ch="app">📱 فقط اپلیکیشن</button>
+            <button type="button" class="liquid-btn chip" data-notify-ch="both">🔔 هر دو (ربات + اپ)</button>
+          </div>
+          <div style="font-size:10px;color:var(--text-muted);margin-top:4px;">مشخص می‌کند گزارش‌های روزانه، هشدار قبل/نتیجه خبر، سشن معاملاتی، گزارش ساعتی و تارگت قیمت کجا ارسال شوند (پس از تغییر دکمه ذخیره را بزنید).</div>
+        </div>
+
+        <button id="save-settings-btn" class="liquid-btn btn-primary-full">💾 ذخیره و همگام‌سازی</button>
+        <button id="send-daily-now-btn" class="liquid-btn btn-pill" style="width:100%;">📤 ارسال گزارش امروز در چت ربات</button>
+      </div>
+
+      <div class="liquid-card form-section" style="margin-top:8px;">
+        <div style="font-size:12.5px;font-weight:700;">ℹ️ درباره «Time Price»</div>
+        <div style="font-size:11px;color:var(--text-muted);line-height:1.7;">
+          اپلیکیشن <b>Time Price</b> یک تابلوی اطلاع‌رسانی نرخ لحظه‌ای بازارها، ماشین‌حساب طلا و ارز، تقویم اقتصادی و ابزار یادآور شخصی است و هیچ‌گونه سیگنال خریدوفروش یا مشاوره مالی ارائه نمی‌دهد.
+          <br>کانال تلگرام: <code>@TimePrice7</code> • ربات: <code>@Trade_CalenderBOT</code>
+        </div>
+      </div>
+
+      <div class="row-2" style="gap:8px;margin-top:8px;">
+        <a href="https://t.me/Trade_CalenderBOT" target="_blank" rel="noopener" class="liquid-btn btn-primary-full" style="display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;text-align:center;">🤖 ربات تلگرام</a>
+        <a href="https://t.me/TimePrice7" target="_blank" rel="noopener" class="liquid-btn btn-primary-full" style="display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;text-align:center;">📢 کانال تلگرام</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner tabs">
+      <button class="liquid-btn tab-btn active" data-tab="prices"><span class="tab-ico">💹</span><span>قیمت‌ها</span></button>
+      <button class="liquid-btn tab-btn" data-tab="calendar"><span class="tab-ico">📅</span><span>تقویم</span></button>
+      <button class="liquid-btn tab-btn" data-tab="tools"><span class="tab-ico">🧮</span><span>ابزارها</span></button>
+      <button class="liquid-btn tab-btn" data-tab="session"><span class="tab-ico">🕒</span><span>سشن</span></button>
+      <button class="liquid-btn tab-btn" data-tab="settings"><span class="tab-ico">⚙️</span><span>تنظیمات</span></button>
+    </div>
+  </nav>
+
+  <!-- Notification Inbox Modal -->
+  <div id="notif-modal" class="modal-backdrop hidden">
+    <div class="liquid-card modal-card form-section">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="font-size:13.5px;font-weight:700;">🔔 مرکز اعلان‌های اپلیکیشن</div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" id="notif-mark-read-btn" class="liquid-btn chip" style="padding:4px 9px;font-size:10.5px;">✅ خوانده شد</button>
+          <button type="button" id="notif-close-btn" class="liquid-btn chip" style="padding:4px 9px;font-size:10.5px;">✕ بستن</button>
+        </div>
+      </div>
+      <div id="notif-list-box" class="form-section" style="gap:8px;">
+        <div style="font-size:11.5px;color:var(--text-muted);text-align:center;padding:16px 0;">📭 اعلانی ثبت نشده است.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden">ذخیره شد!</div>
+
+  <script>
+    const API_URL = "https://xbxsbsvvnmmvpavwdtov.supabase.co/functions/v1/mini-app";
+    const APP_VERSION_CODE = 5;
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const CURRENCIES = ["USD","EUR","GBP","JPY","AUD","CAD","CHF","NZD","CNY"];
+    const CURRENCY_META = {
+      USD: ["🇺🇸", "دلار آمریکا"],
+      EUR: ["🇪🇺", "یورو"],
+      GBP: ["🇬🇧", "پوند"],
+      JPY: ["🇯🇵", "ین ژاپن"],
+      AUD: ["🇦🇺", "دلار استرالیا"],
+      CAD: ["🇨🇦", "دلار کانادا"],
+      CHF: ["🇨🇭", "فرانک سوئیس"],
+      NZD: ["🇳🇿", "دلار نیوزیلند"],
+      CNY: ["🇨🇳", "یوان چین"],
+      ALL: ["🌐", "همه ارزها"],
+    };
+    const IMPACT_FA = {
+      High: "🔴🔥 خیلی مهم",
+      Medium: "🟠⚡ متوسط",
+      Low: "🟡💧 کم‌اهمیت",
+      Holiday: "⚪🏦 تعطیلی بانک",
+    };
+    const DAYS_FA = [
+      { dow: 6, label: "شنبه" },
+      { dow: 0, label: "یکشنبه" },
+      { dow: 1, label: "دوشنبه" },
+      { dow: 2, label: "سه‌شنبه" },
+      { dow: 3, label: "چهارشنبه" },
+      { dow: 4, label: "پنج‌شنبه" },
+      { dow: 5, label: "جمعه" },
+    ];
+
+    const state = {
+      mode: "today",
+      priceCat: "tgju",
+      quickSymbol: "",
+      collapsedCats: new Set(["forex", "stocks", "crypto_usdt", "nobitex_irr"]),
+      events: [],
+      quotes: [],
+      catalog: [],
+      priceAlerts: [],
+      user: {
+        timezone: "Asia/Tehran",
+        currencies: ["USD","EUR","GBP","JPY","AUD","CAD","CHF","NZD"],
+        impacts: ["High","Medium"],
+        daily_enabled: true,
+        daily_time: "10:00",
+        reminder_enabled: true,
+        reminder_minutes: 15,
+        session_enabled: false,
+        session_name: "سشن معاملاتی من",
+        session_start: "11:30",
+        session_end: "20:00",
+        session_pre_start_min: 15,
+        session_pre_end_min: 15,
+        session_days: [1,2,3,4,5],
+        price_enabled: false,
+        price_interval_hours: 1,
+        price_symbols: ["TG:geram18","TG:sekee","TG:nim","TG:rob","TG:price_dollar_rl","TG:price_eur","TG:oil_brent","OANDA:XAUUSD","TVC:DXY","FX:EURUSD","NYMEX:CL1!","NASDAQ:NDX","BINANCE:BTCUSDT","BINANCE:ETHUSDT","NB:usdt-rls","NB:btc-rls"],
+        price_notify_mode: "replace",
+        actual_alerts_enabled: true,
+        notify_channel: "bot",
+      },
+      presets: [],
+      sessionRuntime: null,
+      readonly: true,
+      linkedTelegram: false,
+      telegramUsername: null,
+      notifications: [],
+      lastNotifId: 0,
+    };
+
+    // Mouse / Touch Liquid Glow (matching Hyper IP)
+    const glow = document.getElementById("mouseGlow");
+    window.addEventListener("pointermove", (e) => {
+      glow.style.left = e.clientX + "px";
+      glow.style.top = e.clientY + "px";
+    });
+
+    // Theme toggle
+    const savedTheme = localStorage.getItem("tc_theme") || "dark";
+    if (savedTheme === "light") document.documentElement.setAttribute("data-theme", "light");
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      if (isLight) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("tc_theme", "dark");
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+        localStorage.setItem("tc_theme", "light");
+      }
+      tg?.HapticFeedback?.impactOccurred("light");
+    });
+
+    function escHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg, duration = 2400) {
+      const el = document.getElementById("toast");
+      el.classList.remove("loading");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), duration);
+    }
+
+    function showLoadingToast(msg = "⏳ لطفاً کمی صبر کنید...") {
+      const el = document.getElementById("toast");
+      clearTimeout(window._toastTimer);
+      el.textContent = msg;
+      el.classList.add("loading");
+      el.classList.remove("hidden");
+    }
+
+    async function withLoadingButton(btnOrId, loadingMsg, busyBtnLabel, asyncFn) {
+      const btn = typeof btnOrId === "string" ? document.getElementById(btnOrId) : btnOrId;
+      if (!btn || btn.dataset.busy === "1") return;
+      const origHtml = btn.innerHTML;
+      btn.dataset.busy = "1";
+      btn.classList.add("btn-busy");
+      btn.disabled = true;
+      if (busyBtnLabel) btn.textContent = busyBtnLabel;
+      if (loadingMsg) showLoadingToast(loadingMsg);
+      try {
+        return await asyncFn();
+      } catch (err) {
+        console.error(err);
+        showToast("⚠️ خطا در ارتباط با سرور؛ دوباره تلاش کنید");
+      } finally {
+        btn.dataset.busy = "0";
+        btn.classList.remove("btn-busy");
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let urlAuth = urlParams.get("auth") || localStorage.getItem("tc_auth") || sessionStorage.getItem("tc_auth") || "";
+    if (urlParams.get("auth")) {
+      localStorage.setItem("tc_auth", urlParams.get("auth"));
+      sessionStorage.setItem("tc_auth", urlParams.get("auth"));
+    }
+
+    function getDeviceId() {
+      let dev = localStorage.getItem("tc_device_id");
+      if (!dev || dev.length < 12) {
+        const rnd = (crypto?.randomUUID ? crypto.randomUUID().replace(/-/g, "") : Math.random().toString(36).slice(2) + Date.now().toString(36));
+        dev = "app_" + rnd;
+        localStorage.setItem("tc_device_id", dev);
+      }
+      return dev;
+    }
+
+    async function apiCall(method, paramsOrBody, retryCount = 1) {
+      const headers = { "Content-Type": "application/json" };
+      if (tg?.initData) headers["X-Telegram-Init-Data"] = tg.initData;
+      if (urlAuth) headers["X-Mini-App-Auth"] = urlAuth;
+      let url = API_URL;
+      const opts = { method, headers };
+      if (method === "GET") {
+        url += "?" + new URLSearchParams(paramsOrBody).toString();
+      } else {
+        opts.body = JSON.stringify(paramsOrBody);
+      }
+      for (let attempt = 0; attempt <= retryCount; attempt++) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 12000);
+        try {
+          const res = await fetch(url, { ...opts, signal: ctrl.signal });
+          clearTimeout(timer);
+          return await res.json();
+        } catch (err) {
+          clearTimeout(timer);
+          if (attempt === retryCount) throw err;
+          await new Promise((r) => setTimeout(r, 700));
+        }
+      }
+    }
+
+    function updateClock() {
+      const tz = state.user.timezone || "Asia/Tehran";
+      try {
+        const nowStr = new Intl.DateTimeFormat("en-GB", {
+          timeZone: tz,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }).format(new Date());
+        document.getElementById("live-clock").textContent = nowStr;
+      } catch {
+        document.getElementById("live-clock").textContent = new Date().toTimeString().slice(0, 8);
+      }
+      document.getElementById("live-tz").textContent = tz;
+    }
+    setInterval(updateClock, 1000);
+
+    function formatLocalTime(iso, isMasked, timeLabel) {
+      if (isMasked) return /tentative/i.test(timeLabel) ? "نامشخص" : "کل روز";
+      try {
+        return new Intl.DateTimeFormat("en-GB", {
+          timeZone: state.user.timezone,
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).format(new Date(iso));
+      } catch {
+        return iso.slice(11, 16);
+      }
+    }
+
+    function formatLocalDate(iso) {
+      try {
+        return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+          timeZone: state.user.timezone,
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+        }).format(new Date(iso));
+      } catch {
+        return iso.slice(0, 10);
+      }
+    }
+
+    function renderHero() {
+      const u = state.user;
+      const rt = state.sessionRuntime;
+      const sessVal = document.getElementById("hero-session-val");
+      const sessDot = document.getElementById("hero-session-dot");
+      const sumWin = document.getElementById("summary-session-window");
+
+      if (!u.session_enabled) {
+        sessVal.textContent = "خاموش";
+        sessDot.className = "status-dot off";
+        sumWin.textContent = "غیرفعال";
+      } else if (rt?.isActiveNow) {
+        sessVal.textContent = `باز (${rt.minutesToTransition}د)`;
+        sessDot.className = "status-dot on";
+        sumWin.textContent = `${u.session_start} تا ${u.session_end}`;
+      } else {
+        sessVal.textContent = rt?.minutesToTransition != null
+          ? `${rt.minutesToTransition}د مانده`
+          : "آماده";
+        sessDot.className = "status-dot off";
+        sumWin.textContent = `${u.session_start} تا ${u.session_end}`;
+      }
+
+      const filtered = getFilteredEvents();
+      document.getElementById("summary-today-count").textContent = `${filtered.length} خبر`;
+
+      const nowMs = Date.now();
+      const next = filtered.find((e) => !e.is_time_masked && Date.parse(e.event_time_utc) > nowMs);
+      const nextVal = document.getElementById("hero-next-val");
+      if (next) {
+        const diffMin = Math.max(1, Math.round((Date.parse(next.event_time_utc) - nowMs) / 60000));
+        const flag = (CURRENCY_META[next.currency] || ["🌐"])[0];
+        nextVal.textContent = `${flag} ${diffMin < 60 ? diffMin + "د" : Math.floor(diffMin / 60) + "س"}`;
+      } else {
+        nextVal.textContent = "ندارد";
+      }
+    }
+
+    function getFilteredEvents() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const currSet = new Set(state.user.currencies);
+      const impSet = new Set(state.user.impacts);
+      return state.events.filter((ev) => {
+        if (currSet.size > 0 && ev.currency !== "ALL" && !currSet.has(ev.currency)) return false;
+        if (impSet.size > 0 && !impSet.has(ev.impact)) return false;
+        if (q) {
+          const hay = `${ev.title} ${ev.currency}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderEvents() {
+      const box = document.getElementById("events-container");
+      const list = getFilteredEvents();
+      renderHero();
+
+      if (list.length === 0) {
+        box.innerHTML = `<div class="liquid-card empty-state">🌿 مطابق فیلتر شما خبری در این بازه پیدا نشد!<br>می‌توانید بازه زمانی یا فیلتر ارز و اهمیت را تغییر دهید.</div>`;
+        return;
+      }
+
+      let html = "";
+      let lastDay = "";
+      for (const ev of list) {
+        const dayStr = formatLocalDate(ev.event_time_utc);
+        if (dayStr !== lastDay) {
+          lastDay = dayStr;
+          html += `<div class="day-divider"><span>📆 ${dayStr}</span></div>`;
+        }
+        const [flag, faName] = CURRENCY_META[ev.currency] || ["🏳️", ev.currency];
+        const tStr = formatLocalTime(ev.event_time_utc, ev.is_time_masked, ev.time_label);
+        const bwClass = ev.actual_better_worse === 1
+          ? "val-better"
+          : ev.actual_better_worse === 2
+          ? "val-worse"
+          : "";
+        const actualTxt = ev.actual || (Date.parse(ev.event_time_utc) > Date.now() ? "منتشر نشده" : "—");
+
+        html += `
+          <div class="liquid-card event-card imp-${ev.impact}">
+            <div class="ev-top">
+              <div class="ev-curr">
+                <span>${flag}</span>
+                <span>${faName} (${ev.currency})</span>
+                <span class="ev-badge badge-${ev.impact}">${IMPACT_FA[ev.impact] || ev.impact}</span>
+              </div>
+              <span class="ev-time">🕒 ${tStr}</span>
+            </div>
+            <div class="ev-title">📌 ${escHtml(ev.title)}</div>
+            <div class="ev-metrics">
+              <div class="metric-box">
+                <span class="metric-label">✨ واقعی (Actual)</span>
+                <span class="metric-val ${bwClass}">${escHtml(actualTxt)}</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">🎯 پیش‌بینی</span>
+                <span class="metric-val">${escHtml(ev.forecast || "—")}</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">⏪ دوره قبل</span>
+                <span class="metric-val">${escHtml(ev.previous || "—")}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      box.innerHTML = html;
+    }
+
+    function renderSessionForm() {
+      const u = state.user;
+      const enBtn = document.getElementById("sess-enable-btn");
+      enBtn.textContent = u.session_enabled ? "🟢 فعال" : "🔴 خاموش";
+      enBtn.classList.toggle("active", u.session_enabled);
+
+      document.getElementById("sess-name").value = u.session_name || "";
+      document.getElementById("sess-start").value = u.session_start || "11:30";
+      document.getElementById("sess-end").value = u.session_end || "20:00";
+      document.getElementById("sess-pre-start").value = u.session_pre_start_min ?? 15;
+      document.getElementById("sess-pre-end").value = u.session_pre_end_min ?? 15;
+
+      const presetsBox = document.getElementById("sess-presets-grid");
+      presetsBox.innerHTML = state.presets.map((p) =>
+        `<button class="liquid-btn chip" data-preset="${p.id}">${p.name}</button>`
+      ).join("");
+      presetsBox.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const pid = btn.getAttribute("data-preset");
+          if (state.readonly) return showToast("لطفاً یک بار /start بزنید و مینی‌اپ را باز کنید");
+          const res = await apiCall("POST", { action: "save_session", preset_id: pid });
+          if (res.ok) {
+            state.user = res.user;
+            state.sessionRuntime = res.sessionRuntime;
+            renderSessionForm();
+            renderHero();
+            showToast("سشن اعمال و با ربات همگام شد ✅");
+          }
+        });
+      });
+
+      const daysSet = new Set(u.session_days || []);
+      const daysBox = document.getElementById("sess-days-grid");
+      daysBox.innerHTML = DAYS_FA.map((d) =>
+        `<button class="liquid-btn chip ${daysSet.has(d.dow) ? "active" : ""}" data-dow="${d.dow}">${daysSet.has(d.dow) ? "✅ " : ""}${d.label}</button>`
+      ).join("");
+      daysBox.querySelectorAll("[data-dow]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const dow = Number(btn.getAttribute("data-dow"));
+          const set = new Set(state.user.session_days || []);
+          if (set.has(dow)) set.delete(dow); else set.add(dow);
+          state.user.session_days = Array.from(set).sort();
+          renderSessionForm();
+        });
+      });
+    }
+
+    function renderSettingsForm() {
+      const u = state.user;
+      const cSet = new Set(u.currencies || []);
+      const cBox = document.getElementById("set-currencies-grid");
+      cBox.innerHTML = CURRENCIES.map((c) => {
+        const flag = CURRENCY_META[c][0];
+        const on = cSet.has(c);
+        return `<button class="liquid-btn chip ${on ? "active" : ""}" data-curr="${c}">${on ? "✅ " : ""}${flag} ${c}</button>`;
+      }).join("");
+      cBox.querySelectorAll("[data-curr]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const c = btn.getAttribute("data-curr");
+          const set = new Set(state.user.currencies || []);
+          if (set.has(c)) set.delete(c); else set.add(c);
+          state.user.currencies = CURRENCIES.filter((x) => set.has(x));
+          renderSettingsForm();
+          renderEvents();
+        });
+      });
+
+      const iSet = new Set(u.impacts || []);
+      const iBox = document.getElementById("set-impacts-grid");
+      iBox.innerHTML = ["High", "Medium", "Low", "Holiday"].map((imp) => {
+        const on = iSet.has(imp);
+        return `<button class="liquid-btn chip ${on ? "active" : ""}" data-imp="${imp}">${on ? "✅ " : ""}${IMPACT_FA[imp]}</button>`;
+      }).join("");
+      iBox.querySelectorAll("[data-imp]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const imp = btn.getAttribute("data-imp");
+          const set = new Set(state.user.impacts || []);
+          if (set.has(imp)) set.delete(imp); else set.add(imp);
+          state.user.impacts = ["High", "Medium", "Low", "Holiday"].filter((x) => set.has(x));
+          renderSettingsForm();
+          renderEvents();
+        });
+      });
+
+      const dBtn = document.getElementById("set-daily-toggle");
+      dBtn.textContent = u.daily_enabled ? "🟢 فعال" : "🔴 خاموش";
+      dBtn.classList.toggle("active", u.daily_enabled);
+      document.getElementById("set-daily-time").value = u.daily_time || "10:00";
+
+      const rBtn = document.getElementById("set-rem-toggle");
+      rBtn.textContent = u.reminder_enabled ? "🟢 فعال" : "🔴 خاموش";
+      rBtn.classList.toggle("active", u.reminder_enabled);
+      document.getElementById("set-rem-min").value = u.reminder_minutes ?? 15;
+
+      const aBtn = document.getElementById("set-actual-toggle");
+      const actualOn = u.actual_alerts_enabled !== false;
+      aBtn.textContent = actualOn ? "🟢 فعال" : "🔴 خاموش";
+      aBtn.classList.toggle("active", actualOn);
+      const tzSel = document.getElementById("set-timezone");
+      const tzVal = u.timezone || "Asia/Tehran";
+      if (!Array.from(tzSel.options).some((o) => o.value === tzVal)) {
+        const opt = document.createElement("option");
+        opt.value = tzVal;
+        opt.textContent = `🌐 ${tzVal}`;
+        tzSel.appendChild(opt);
+      }
+      tzSel.value = tzVal;
+
+      const curCh = u.notify_channel || "bot";
+      document.querySelectorAll("[data-notify-ch]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-notify-ch") === curCh);
+      });
+    }
+
+    function checkReleaseUpdate(release) {
+      const banner = document.getElementById("update-banner");
+      if (!banner || !release) return;
+      // Show update prompt for standalone Android APK or web shell when server has newer version_code
+      const nativeVer = window.TimePriceNative?.getAppVersionCode?.() || APP_VERSION_CODE;
+      const isNativeOrStandalone = Boolean(window.TimePriceNative?.isNativeApp?.()) || !tg?.initData;
+      const dismissedVer = Number(sessionStorage.getItem("tp_dismissed_ver") || 0);
+      if (isNativeOrStandalone && Number(release.version_code) > Number(nativeVer) && Number(release.version_code) !== dismissedVer) {
+        document.getElementById("update-banner-title").textContent = `🚀 نسخه جدید Time Price (${release.version_name}) منتشر شد!`;
+        document.getElementById("update-banner-notes").textContent = release.release_notes || "برای دریافت امکانات جدید، آپدیت را از ربات نصب کنید.";
+        banner.classList.remove("hidden");
+        banner.dataset.ver = String(release.version_code);
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function renderNotificationsUI() {
+      const list = state.notifications || [];
+      const unread = list.filter((n) => !n.is_read).length;
+      const badge = document.getElementById("notif-badge");
+      if (badge) {
+        badge.textContent = unread > 9 ? "9+" : String(unread);
+        badge.classList.toggle("hidden", unread === 0);
+      }
+      const box = document.getElementById("notif-list-box");
+      if (!box) return;
+      if (list.length === 0) {
+        box.innerHTML = `<div style="font-size:11.5px;color:var(--text-muted);text-align:center;padding:16px 0;">📭 هنوز اعلانی دریافت نشده است.</div>`;
+        return;
+      }
+      box.innerHTML = list.map((n) => {
+        const dt = n.created_at ? new Date(n.created_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: state.user.timezone || "Asia/Tehran" }) : "";
+        return `
+          <div class="liquid-card" style="padding:10px 12px;${n.is_read ? "opacity:0.75;" : "border-color:rgba(0,255,102,0.45);"}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span style="font-size:12px;font-weight:700;">${escHtml(n.title)}</span>
+              <span style="font-size:10px;color:var(--text-muted);">${escHtml(dt)}</span>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:4px;white-space:pre-line;line-height:1.6;">${escHtml(n.body)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function pushNativeOrBrowserAlert(n) {
+      if (window.TimePriceNative?.showNotification) {
+        window.TimePriceNative.showNotification(n.title || "Time Price", n.body || "");
+        return;
+      }
+      if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+        try {
+          new Notification(n.title || "Time Price", { body: (n.body || "").slice(0, 180) });
+        } catch {}
+      }
+    }
+
+    async function pollAppNotifications() {
+      if (state.readonly) return;
+      const ch = state.user?.notify_channel || "bot";
+      if (ch !== "app" && ch !== "both") return;
+      try {
+        const res = await apiCall("GET", { action: "poll_notifications", since_id: state.lastNotifId || 0 });
+        if (res.ok && Array.isArray(res.notifications) && res.notifications.length > 0) {
+          const incoming = res.notifications;
+          const newestId = Math.max(...incoming.map((x) => Number(x.id || 0)), state.lastNotifId || 0);
+          if (state.lastNotifId > 0) {
+            playAlertBeep();
+            const top = incoming[0];
+            showToast(`🔔 ${top.title}`, 3500);
+            pushNativeOrBrowserAlert(top);
+          }
+          state.lastNotifId = newestId;
+          const existingIds = new Set((state.notifications || []).map((x) => x.id));
+          state.notifications = [...incoming.filter((x) => !existingIds.has(x.id)), ...(state.notifications || [])].slice(0, 30);
+          renderNotificationsUI();
+        }
+      } catch {}
+    }
+
+    function updateAuthBadge() {
+      const b = document.getElementById("sync-badge");
+      const syncPill = document.getElementById("bot-sync-pill");
+      const syncDesc = document.getElementById("bot-sync-desc");
+      const linkForm = document.getElementById("bot-link-form");
+      const linkedBox = document.getElementById("bot-linked-box");
+
+      if (state.readonly) {
+        b.textContent = "🟡 پیش‌نمایش";
+        b.className = "ev-badge badge-Medium";
+      } else if (state.linkedTelegram || tg?.initData) {
+        b.textContent = "🟢 همگام با ربات";
+        b.className = "ev-badge badge-Low";
+        b.style.color = "#00ff66";
+        b.style.background = "rgba(0, 255, 102, 0.14)";
+        if (syncPill) {
+          syncPill.textContent = "🟢 متصل به ربات";
+          syncPill.className = "ev-badge badge-Low";
+        }
+        if (syncDesc) {
+          syncDesc.textContent = state.telegramUsername
+            ? `متصل به @${state.telegramUsername} در تلگرام`
+            : "متصل به حساب تلگرام شما در @Trade_CalenderBOT";
+        }
+        if (linkForm && !tg?.initData) linkForm.classList.add("hidden");
+        if (linkedBox && !tg?.initData) linkedBox.classList.remove("hidden");
+      } else {
+        b.textContent = "📱 مستقل (اتصال ربات)";
+        b.className = "ev-badge badge-Medium";
+        if (syncPill) {
+          syncPill.textContent = "📱 حالت مستقل";
+          syncPill.className = "ev-badge badge-Medium";
+        }
+        if (syncDesc) {
+          syncDesc.textContent = "ذخیره‌سازی فعال روی گوشی (برای همگام‌سازی با تلگرام کد بزنید)";
+        }
+        if (linkForm) linkForm.classList.remove("hidden");
+        if (linkedBox) linkedBox.classList.add("hidden");
+      }
+    }
+
+    function formatPriceValue(q) {
+      if (q.unit === "ریال") {
+        let toman = q.price / 10;
+        if (toman >= 100000000) {
+          toman = Math.round(toman / 100000) * 100000;
+        } else {
+          toman = Math.round(toman);
+        }
+        const rial = Math.round(toman * 10).toLocaleString("en-US");
+        const tomanStr = toman.toLocaleString("en-US");
+        return `${rial} ریال (${tomanStr} ت)`;
+      }
+      const numStr = q.price.toLocaleString("en-US", {
+        minimumFractionDigits: Math.min(q.decimals, 2),
+        maximumFractionDigits: q.decimals,
+      });
+      return q.unit === "$" ? `$${numStr}` : numStr;
+    }
+
+    const PRICE_CATEGORIES = [
+      { id: "tgju", title: "🥇 طلا، سکه، ارز آزاد و نفت (بازار داخلی)" },
+      { id: "forex", title: "💱 فارکس، انس جهانی و کامودیتی (بازار جهانی)" },
+      { id: "stocks", title: "📈 سهام و شاخص‌های آمریکا (بازار جهانی)" },
+      { id: "crypto_usdt", title: "🪙 رمزارزها به تتر (بازار جهانی)" },
+      { id: "nobitex_irr", title: "🇮🇷 رمزارزها به ریال (تومانی)" },
+    ];
+
+    function renderPricesPanel() {
+      const u = state.user;
+      const pBtn = document.getElementById("price-enable-btn");
+      pBtn.textContent = u.price_enabled ? "🟢 فعال" : "🔴 خاموش";
+      pBtn.classList.toggle("active", Boolean(u.price_enabled));
+      document.getElementById("price-interval-sel").value = String(u.price_interval_hours || 1);
+      document.getElementById("price-mode-sel").value = u.price_notify_mode || "replace";
+
+      const box = document.getElementById("prices-container");
+      const qSearch = document.getElementById("price-search-input").value.trim().toLowerCase();
+      const quickJumpSel = document.getElementById("price-quick-jump");
+      const selectedSet = new Set(u.price_symbols || []);
+
+      if (quickJumpSel && (state.quotes || []).length > 0 && quickJumpSel.options.length <= 2) {
+        const prev = quickJumpSel.value;
+        const optsHtml = [
+          `<option value="">⚡ انتخاب مستقیم نماد / همه</option>`,
+          `<option value="__all__">🌐 نمایش همه دسته‌ها (باز/بسته)</option>`,
+          ...PRICE_CATEGORIES.map((cat) => {
+            const items = (state.quotes || []).filter((q) => q.category === cat.id);
+            if (items.length === 0) return "";
+            return `<optgroup label="${escHtml(cat.title)}">${items.map((q) => `<option value="${escHtml(q.id)}">${q.emoji} ${escHtml(q.nameFa)}</option>`).join("")}</optgroup>`;
+          }),
+        ].join("");
+        quickJumpSel.innerHTML = optsHtml;
+        if (prev) quickJumpSel.value = prev;
+      }
+
+      const list = (state.quotes || []).filter((q) => {
+        if (state.quickSymbol && state.quickSymbol !== "__all__") {
+          return q.id === state.quickSymbol;
+        }
+        if (!qSearch && state.quickSymbol !== "__all__") {
+          if (state.priceCat === "selected" && !selectedSet.has(q.id)) return false;
+          if (state.priceCat !== "all" && state.priceCat !== "selected" && q.category !== state.priceCat) return false;
+        }
+        if (qSearch) {
+          const hay = `${q.nameFa} ${q.symbol} ${q.id}`.toLowerCase();
+          if (!hay.includes(qSearch)) return false;
+        }
+        return true;
+      });
+
+      if (state.priceCat === "selected" && !qSearch && !state.quickSymbol) {
+        const orderMap = new Map((u.price_symbols || []).map((id, i) => [id, i]));
+        list.sort((a, b) => (orderMap.get(a.id) ?? 999) - (orderMap.get(b.id) ?? 999));
+      }
+
+      if (list.length === 0) {
+        box.innerHTML = `<div class="liquid-card empty-state">💹 نمادی مطابق فیلتر پیدا نشد!</div>`;
+        return;
+      }
+
+      const renderCard = (q, idx, total) => {
+        const on = selectedSet.has(q.id);
+        const chg = q.changePct;
+        const chgHtml = chg === null || chg === undefined
+          ? `<span style="color:var(--text-muted);font-size:11px;">—</span>`
+          : `<span class="${chg >= 0 ? "val-better" : "val-worse"}" style="font-size:11.5px;font-weight:700;direction:ltr;">${chg >= 0 ? "▲ +" : "▼ "}${chg.toFixed(2)}%</span>`;
+        const srcName = q.source === "tgju" ? "بازار داخلی" : q.source === "nobitex" ? "تومانی" : "جهانی";
+        const moveButtons = state.priceCat === "selected"
+          ? `<button type="button" class="liquid-btn chip" style="padding:3px 7px;font-size:10px;" data-pmove="${escHtml(q.id)}:-1" ${idx === 0 ? "disabled" : ""}>⬆️</button>
+             <button type="button" class="liquid-btn chip" style="padding:3px 7px;font-size:10px;" data-pmove="${escHtml(q.id)}:1" ${idx === total - 1 ? "disabled" : ""}>⬇️</button>`
+          : "";
+
+        return `
+          <div class="liquid-card price-card">
+            <div class="price-row-top">
+              <div class="price-title-row">
+                <span>${q.emoji}</span>
+                <span>${escHtml(q.nameFa)}</span>
+                <span class="src-tag">${srcName}</span>
+              </div>
+              <span class="price-val">${escHtml(formatPriceValue(q))}</span>
+            </div>
+            <div class="price-row-bot">
+              <div class="price-sub-row">
+                <code>${escHtml(q.symbol)}</code>
+                <button type="button" class="liquid-btn chip ${on ? "active" : ""}" style="padding:4px 9px;font-size:10.5px;" data-ptoggle="${escHtml(q.id)}">
+                  ${on ? "⭐ لیست من" : "➕ افزودن"}
+                </button>
+                <button type="button" class="liquid-btn chip" style="padding:4px 8px;font-size:10.5px;" data-palert="${escHtml(q.id)}" title="تنظیم هشدار قیمت">🎯</button>
+                ${moveButtons}
+              </div>
+              ${chgHtml}
+            </div>
+          </div>
+        `;
+      };
+
+      // In "My Custom List" view, respect exact custom order; otherwise group by category (collapsible in All mode)
+      let html = "";
+      if (state.priceCat === "selected" && !qSearch && !state.quickSymbol) {
+        html = `
+          <div class="cat-section">
+            <div class="cat-header">
+              <span>⭐ لیست قیمت کاستوم شما (ترتیب دلخواه)</span>
+              <span style="font-size:10.5px;color:var(--text-muted);">${list.length} نماد</span>
+            </div>
+            ${list.map((q, i) => renderCard(q, i, list.length)).join("")}
+          </div>
+        `;
+      } else {
+        const allowCollapse = state.quickSymbol === "__all__" && !qSearch;
+        for (const cat of PRICE_CATEGORIES) {
+          const items = list.filter((q) => q.category === cat.id);
+          if (items.length === 0) continue;
+          const isCollapsed = allowCollapse && state.collapsedCats.has(cat.id);
+          html += `
+            <div class="cat-section">
+              <div class="cat-header" ${allowCollapse ? `data-toggle-cat="${cat.id}" style="cursor:pointer;"` : ""}>
+                <span>${allowCollapse ? (isCollapsed ? "▸ " : "▾ ") : ""}${cat.title}</span>
+                <span style="font-size:10.5px;color:var(--text-muted);">${items.length} نماد</span>
+              </div>
+              ${isCollapsed ? "" : items.map((q, i) => renderCard(q, i, items.length)).join("")}
+            </div>
+          `;
+        }
+      }
+      box.innerHTML = html;
+
+      box.querySelectorAll("[data-toggle-cat]").forEach((hdr) => {
+        hdr.addEventListener("click", () => {
+          const cid = hdr.getAttribute("data-toggle-cat");
+          if (state.collapsedCats.has(cid)) state.collapsedCats.delete(cid);
+          else state.collapsedCats.add(cid);
+          renderPricesPanel();
+        });
+      });
+
+      box.querySelectorAll("[data-ptoggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-ptoggle");
+          const arr = [...(state.user.price_symbols || [])];
+          const idx = arr.indexOf(id);
+          if (idx >= 0) arr.splice(idx, 1); else arr.push(id);
+          state.user.price_symbols = arr;
+          renderPricesPanel();
+          tg?.HapticFeedback?.impactOccurred("light");
+        });
+      });
+
+      box.querySelectorAll("[data-pmove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [id, dirStr] = btn.getAttribute("data-pmove").split(":");
+          const dir = Number(dirStr);
+          const arr = [...(state.user.price_symbols || [])];
+          const idx = arr.indexOf(id);
+          const next = idx + dir;
+          if (idx < 0 || next < 0 || next >= arr.length) return;
+          [arr[idx], arr[next]] = [arr[next], arr[idx]];
+          state.user.price_symbols = arr;
+          renderPricesPanel();
+        });
+      });
+
+      box.querySelectorAll("[data-palert]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-palert");
+          const sel = document.getElementById("alert-symbol-sel");
+          if (sel) {
+            sel.value = id;
+            updateAlertTargetLabel();
+            document.getElementById("alert-target-input")?.focus();
+            document.getElementById("alert-target-input")?.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+      });
+
+      renderPriceAlertsPanel();
+    }
+
+    function updateAlertTargetLabel() {
+      const sel = document.getElementById("alert-symbol-sel");
+      const lbl = document.getElementById("alert-target-label");
+      const symId = sel?.value;
+      const item = (state.quotes || []).find((q) => q.id === symId) || (state.catalog || []).find((c) => c.id === symId);
+      if (!item || !lbl) return;
+      const unitHint = item.unit === "ریال" ? "تومان" : item.unit === "$" ? "دلار" : "عدد";
+      const cur = typeof item.price === "number"
+        ? (item.unit === "ریال" ? `${Math.round(item.price / 10).toLocaleString("en-US")} ت` : formatPriceValue(item))
+        : "—";
+      lbl.textContent = `قیمت هدف (${unitHint}) • الان: ${cur}`;
+    }
+
+    function renderPriceAlertsPanel() {
+      const sel = document.getElementById("alert-symbol-sel");
+      const listEl = document.getElementById("price-alerts-list");
+      if (!sel || !listEl) return;
+
+      const sourceItems = (state.catalog && state.catalog.length > 0) ? state.catalog : (state.quotes || []);
+      const prevVal = sel.value;
+      if (sourceItems.length > 0) {
+        sel.innerHTML = sourceItems.map((it) => `<option value="${escHtml(it.id)}">${it.emoji} ${escHtml(it.nameFa)} (${escHtml(it.symbol)})</option>`).join("");
+        if (prevVal && sourceItems.some((it) => it.id === prevVal)) sel.value = prevVal;
+      }
+      updateAlertTargetLabel();
+
+      const alerts = state.priceAlerts || [];
+      if (alerts.length === 0) {
+        listEl.innerHTML = `<div style="font-size:11px;color:var(--text-muted);text-align:center;padding:6px 0;">📭 هنوز هشدار قیمتی ثبت نشده است.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = alerts.map((al) => {
+        const asset = sourceItems.find((x) => x.id === al.symbol_id) || { emoji: "🎯", nameFa: al.symbol_id, symbol: al.symbol_id, unit: "", decimals: 2 };
+        const condTxt = al.condition === "above" ? "📈 عبور از" : "📉 افت به";
+        const valTxt = asset.unit === "ریال"
+          ? `${Math.round(Number(al.target_price) / 10).toLocaleString("en-US")} تومان`
+          : (asset.unit === "$" ? `$${Number(al.target_price).toLocaleString("en-US")}` : Number(al.target_price).toLocaleString("en-US"));
+        return `
+          <div class="toggle-row" style="padding:8px 10px;">
+            <div>
+              <div style="font-size:12px;font-weight:700;">${asset.emoji} ${escHtml(asset.nameFa)}</div>
+              <div style="font-size:11px;color:var(--text-muted);">${condTxt} <b>${escHtml(valTxt)}</b></div>
+            </div>
+            <button type="button" class="liquid-btn chip" data-del-alert="${al.id}" style="padding:4px 10px;font-size:11px;">🗑 حذف</button>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll("[data-del-alert]").forEach((btn) => {
+        btn.addEventListener("click", () => withLoadingButton(btn, "⏳ در حال حذف هشدار...", "⏳ ...", async () => {
+          if (state.readonly) return showToast("لطفاً مینی‌اپ را از داخل ربات باز کنید");
+          const alertId = Number(btn.getAttribute("data-del-alert"));
+          const res = await apiCall("POST", { action: "delete_price_alert", alert_id: alertId });
+          if (res.ok) {
+            state.priceAlerts = res.priceAlerts || [];
+            renderPriceAlertsPanel();
+            showToast("هشدار حذف شد 🗑");
+          } else {
+            showToast(res.error || "خطا در حذف هشدار");
+          }
+        }));
+      });
+    }
+
+    function playAlertBeep() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1180, ctx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.36);
+      } catch {}
+    }
+
+    function getQuotePrice(id) {
+      const q = (state.quotes || []).find((x) => x.id === id);
+      return q && typeof q.price === "number" ? q : null;
+    }
+
+    function fmtTomanShort(t) {
+      if (!Number.isFinite(t)) return "—";
+      return `${Math.round(t).toLocaleString("en-US")} ت`;
+    }
+
+    function renderToolsPanel() {
+      const usdQ = getQuotePrice("TG:price_dollar_rl");
+      const eurQ = getQuotePrice("TG:price_eur");
+      const g18Q = getQuotePrice("TG:geram18");
+      const g24Q = getQuotePrice("TG:geram24");
+      const mesQ = getQuotePrice("TG:mesghal");
+      const sekeQ = getQuotePrice("TG:sekee");
+      const nimQ = getQuotePrice("TG:nim");
+      const robQ = getQuotePrice("TG:rob");
+      const usdtQ = getQuotePrice("NB:usdt-rls");
+      const btcQ = getQuotePrice("BINANCE:BTCUSDT");
+      const ethQ = getQuotePrice("BINANCE:ETHUSDT");
+      const xauQ = getQuotePrice("OANDA:XAUUSD");
+
+      const usdToman = usdQ ? usdQ.price / 10 : 0;
+      const usdtToman = usdtQ ? usdtQ.price / 10 : usdToman;
+      const g18Toman = g18Q ? g18Q.price / 10 : 0;
+
+      // 1. Live Multi-Asset Converter
+      const amount = Number(document.getElementById("conv-amount")?.value || 0);
+      const assetKey = document.getElementById("conv-asset")?.value || "usd";
+      const unitTomanMap = {
+        toman: 1,
+        usd: usdToman,
+        usdt: usdtToman,
+        eur: eurQ ? eurQ.price / 10 : 0,
+        gold18: g18Toman,
+        gold24: g24Q ? g24Q.price / 10 : (g18Toman * (24 / 18)),
+        mesghal: mesQ ? mesQ.price / 10 : 0,
+        seke: sekeQ ? sekeQ.price / 10 : 0,
+        nim: nimQ ? nimQ.price / 10 : 0,
+        rob: robQ ? robQ.price / 10 : 0,
+        btc: btcQ ? btcQ.price * (usdtToman || usdToman) : 0,
+        eth: ethQ ? ethQ.price * (usdtToman || usdToman) : 0,
+        xau: xauQ ? xauQ.price * usdToman : 0,
+      };
+      const totalToman = (Number.isFinite(amount) && amount > 0) ? amount * (unitTomanMap[assetKey] || 0) : 0;
+      const elT = document.getElementById("conv-res-toman");
+      const elU = document.getElementById("conv-res-usd");
+      const elG = document.getElementById("conv-res-g18");
+      const elUsdt = document.getElementById("conv-res-usdt");
+      if (elT) elT.textContent = totalToman > 0 ? fmtTomanShort(totalToman) : "—";
+      if (elU) elU.textContent = (totalToman > 0 && usdToman > 0) ? `$${(totalToman / usdToman).toLocaleString("en-US", { maximumFractionDigits: 2 })}` : "—";
+      if (elG) elG.textContent = (totalToman > 0 && g18Toman > 0) ? `${(totalToman / g18Toman).toFixed(3)} گرم` : "—";
+      if (elUsdt) elUsdt.textContent = (totalToman > 0 && usdtToman > 0) ? `${(totalToman / usdtToman).toLocaleString("en-US", { maximumFractionDigits: 2 })} USDT` : "—";
+
+      // 2. Gold Jewelry / Abshodeh Calculator
+      const gLiveEl = document.getElementById("gold-calc-live-rate");
+      if (gLiveEl) gLiveEl.textContent = g18Toman > 0 ? fmtTomanShort(g18Toman) : "در حال دریافت";
+      const weight = Number(document.getElementById("gold-weight")?.value || 0);
+      const wagePct = Number(document.getElementById("gold-wage")?.value || 0);
+      const profitPct = Number(document.getElementById("gold-profit")?.value || 0);
+      const taxPct = Number(document.getElementById("gold-tax")?.value || 0);
+      if (g18Toman > 0 && weight > 0) {
+        const rawVal = weight * g18Toman;
+        const wageVal = rawVal * (wagePct / 100);
+        const profitVal = (rawVal + wageVal) * (profitPct / 100);
+        const taxVal = (wageVal + profitVal) * (taxPct / 100);
+        const extra = wageVal + profitVal + taxVal;
+        document.getElementById("gold-res-raw").textContent = fmtTomanShort(rawVal);
+        document.getElementById("gold-res-extra").textContent = fmtTomanShort(extra);
+        document.getElementById("gold-res-total").textContent = fmtTomanShort(rawVal + extra);
+      }
+
+      // 3. Coin Bubble & USDT Spread Radar
+      const bubbleEl = document.getElementById("bubble-coin-val");
+      if (bubbleEl && sekeQ && xauQ && usdToman > 0) {
+        // Intrinsic Emami Coin value = (XAUUSD * 0.23542) * USD_Toman
+        const intrinsic = xauQ.price * 0.23542 * usdToman;
+        const marketCoin = sekeQ.price / 10;
+        const bubble = marketCoin - intrinsic;
+        const bubblePct = intrinsic > 0 ? (bubble / intrinsic) * 100 : 0;
+        bubbleEl.textContent = `${bubble >= 0 ? "+" : ""}${Math.round(bubble / 100000).toLocaleString("en-US")}00هزار (${bubblePct.toFixed(1)}%)`;
+        bubbleEl.style.color = bubble >= 0 ? "var(--warn)" : "var(--accent)";
+      }
+      const spreadEl = document.getElementById("spread-usdt-val");
+      if (spreadEl && usdtQ && usdToman > 0) {
+        const diff = (usdtQ.price / 10) - usdToman;
+        const diffPct = (diff / usdToman) * 100;
+        spreadEl.textContent = `${diff >= 0 ? "+" : ""}${Math.round(diff).toLocaleString("en-US")} ت (${diffPct.toFixed(1)}%)`;
+      }
+    }
+
+    function checkInAppPriceAlerts() {
+      if (!Array.isArray(state.priceAlerts) || !Array.isArray(state.quotes)) return;
+      const notifiedKey = "tc_notified_alerts";
+      let seen = {};
+      try { seen = JSON.parse(localStorage.getItem(notifiedKey) || "{}"); } catch {}
+      let changed = false;
+      for (const al of state.priceAlerts) {
+        if (seen[al.id]) continue;
+        const q = getQuotePrice(al.symbol_id);
+        if (!q) continue;
+        const hit = al.condition === "below" ? q.price <= Number(al.target_price) : q.price >= Number(al.target_price);
+        if (hit) {
+          seen[al.id] = Date.now();
+          changed = true;
+          playAlertBeep();
+          showToast(`🎯 تارگت قیمت ${q.nameFa} رسید!`);
+        }
+      }
+      if (changed) localStorage.setItem(notifiedKey, JSON.stringify(seen));
+    }
+
+    async function loadPrices() {
+      const res = await apiCall("GET", { action: "prices" });
+      if (res.ok && Array.isArray(res.quotes)) {
+        state.quotes = res.quotes;
+        try { localStorage.setItem("tc_cache_quotes", JSON.stringify(res.quotes)); } catch {}
+        renderPricesPanel();
+        renderToolsPanel();
+        checkInAppPriceAlerts();
+      }
+    }
+
+    async function loadEvents(mode, start, end) {
+      state.mode = mode;
+      const params = { action: "events", mode, tz: state.user.timezone };
+      if (start && end) { params.start = start; params.end = end; }
+      const res = await apiCall("GET", params);
+      if (res.ok) {
+        state.events = res.events || [];
+        try { localStorage.setItem("tc_cache_events", JSON.stringify(state.events)); } catch {}
+        renderEvents();
+      }
+    }
+
+    function hideSplashSafely() {
+      const sp = document.getElementById("app-splash");
+      if (sp && !sp.classList.contains("done")) {
+        sp.classList.add("done");
+        setTimeout(() => { sp.style.display = "none"; }, 600);
+      }
+    }
+
+    async function bootstrap() {
+      const splashMinDelay = new Promise((r) => setTimeout(r, 2250));
+      setTimeout(hideSplashSafely, 3600);
+
+      // Load cached quotes & events immediately for instant offline-first render
+      try {
+        const cq = localStorage.getItem("tc_cache_quotes");
+        const ce = localStorage.getItem("tc_cache_events");
+        const cu = localStorage.getItem("tc_cache_user");
+        if (cu) state.user = { ...state.user, ...JSON.parse(cu) };
+        if (cq) { state.quotes = JSON.parse(cq); renderPricesPanel(); renderToolsPanel(); }
+        if (ce) { state.events = JSON.parse(ce); renderEvents(); }
+      } catch {}
+
+      try {
+        // If opened outside Telegram (e.g. Android App) without token, obtain standalone device auth automatically
+        if (!tg?.initData && !urlAuth) {
+          try {
+            const authRes = await apiCall("POST", {
+              action: "device_auth",
+              device_id: getDeviceId(),
+              platform: "android",
+            });
+            if (authRes.ok && authRes.authToken) {
+              urlAuth = authRes.authToken;
+              localStorage.setItem("tc_auth", urlAuth);
+            }
+          } catch {}
+        }
+
+        const res = await apiCall("GET", { action: "bootstrap", mode: state.mode });
+        if (res.ok) {
+          state.readonly = Boolean(res.readonly);
+          state.linkedTelegram = Boolean(res.linkedTelegram);
+          state.telegramUsername = res.telegramUsername || null;
+          if (res.user) {
+            state.user = res.user;
+            try { localStorage.setItem("tc_cache_user", JSON.stringify(res.user)); } catch {}
+          }
+          if (res.presets) state.presets = res.presets;
+          state.sessionRuntime = res.sessionRuntime || null;
+          state.events = res.events || [];
+          state.quotes = res.quotes || [];
+          if (Array.isArray(res.appNotifications)) {
+            state.notifications = res.appNotifications;
+            state.lastNotifId = Math.max(...res.appNotifications.map((n) => Number(n.id || 0)), 0);
+          }
+          try {
+            localStorage.setItem("tc_cache_events", JSON.stringify(state.events));
+            localStorage.setItem("tc_cache_quotes", JSON.stringify(state.quotes));
+          } catch {}
+          if (Array.isArray(res.catalog)) state.catalog = res.catalog;
+          if (Array.isArray(res.priceAlerts)) state.priceAlerts = res.priceAlerts;
+          updateAuthBadge();
+          updateClock();
+          renderEvents();
+          renderPricesPanel();
+          renderToolsPanel();
+          renderSessionForm();
+          renderSettingsForm();
+          renderNotificationsUI();
+          checkReleaseUpdate(res.appRelease);
+          checkInAppPriceAlerts();
+        }
+      } catch (err) {
+        console.warn("Bootstrap warning:", err);
+      } finally {
+        await splashMinDelay;
+        hideSplashSafely();
+      }
+    }
+
+    // Auto-refresh live prices every 60s & poll in-app notifications every 35s
+    setInterval(() => {
+      if (!document.hidden) loadPrices().catch(() => {});
+    }, 60_000);
+    setInterval(() => {
+      if (!document.hidden) pollAppNotifications().catch(() => {});
+    }, 35_000);
+
+    // Wire tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        ["prices", "calendar", "tools", "session", "settings"].forEach((t) => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+        });
+        if ((tab === "prices" || tab === "tools") && state.quotes.length === 0) loadPrices();
+        if (tab === "tools") renderToolsPanel();
+        tg?.HapticFeedback?.impactOccurred("light");
+      });
+    });
+
+    document.getElementById("sync-badge").addEventListener("click", () => {
+      document.querySelector('[data-tab="settings"]').click();
+      document.getElementById("bot-sync-card")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Wire Financial Tools inputs
+    ["conv-amount", "conv-asset", "gold-weight", "gold-wage", "gold-profit", "gold-tax"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", renderToolsPanel);
+      document.getElementById(id)?.addEventListener("change", renderToolsPanel);
+    });
+    document.querySelectorAll("[data-camt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("conv-amount").value = btn.getAttribute("data-camt");
+        renderToolsPanel();
+      });
+    });
+    document.getElementById("gold-preset-new")?.addEventListener("click", () => {
+      document.getElementById("gold-wage").value = 12;
+      document.getElementById("gold-profit").value = 7;
+      document.getElementById("gold-tax").value = 10;
+      renderToolsPanel();
+    });
+    document.getElementById("gold-preset-used")?.addEventListener("click", () => {
+      document.getElementById("gold-wage").value = 0;
+      document.getElementById("gold-profit").value = 3;
+      document.getElementById("gold-tax").value = 0;
+      renderToolsPanel();
+    });
+
+    // Wire Update Banner close & Notification Center Modal
+    document.getElementById("update-banner-close")?.addEventListener("click", () => {
+      const b = document.getElementById("update-banner");
+      if (b) {
+        sessionStorage.setItem("tp_dismissed_ver", b.dataset.ver || "0");
+        b.classList.add("hidden");
+      }
+    });
+
+    document.getElementById("notif-btn")?.addEventListener("click", () => {
+      renderNotificationsUI();
+      document.getElementById("notif-modal")?.classList.remove("hidden");
+    });
+    document.getElementById("notif-close-btn")?.addEventListener("click", () => {
+      document.getElementById("notif-modal")?.classList.add("hidden");
+    });
+    document.getElementById("notif-modal")?.addEventListener("click", (e) => {
+      if (e.target?.id === "notif-modal") e.target.classList.add("hidden");
+    });
+    document.getElementById("notif-mark-read-btn")?.addEventListener("click", () =>
+      withLoadingButton("notif-mark-read-btn", "⏳ در حال بروزرسانی اعلان‌ها...", "⏳ ...", async () => {
+        if (!state.readonly) {
+          await apiCall("POST", { action: "mark_notifications_read" });
+        }
+        state.notifications = (state.notifications || []).map((n) => ({ ...n, is_read: true }));
+        renderNotificationsUI();
+        showToast("همه اعلان‌ها خوانده شد ✅");
+      })
+    );
+
+    // Wire Notify Channel chooser
+    document.getElementById("set-notify-channel-grid")?.querySelectorAll("[data-notify-ch]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ch = btn.getAttribute("data-notify-ch");
+        state.user.notify_channel = ch;
+        renderSettingsForm();
+        if (ch === "app" || ch === "both") {
+          if (window.TimePriceNative?.requestNotificationPermission) {
+            window.TimePriceNative.requestNotificationPermission();
+          } else if (typeof Notification !== "undefined" && Notification.permission === "default") {
+            Notification.requestPermission().catch(() => {});
+          }
+        }
+        const msg = ch === "app"
+          ? "حالت «فقط داخل اپلیکیشن» انتخاب شد؛ برای ثبت نهایی دکمه ذخیره را بزنید 📱"
+          : ch === "both"
+          ? "حالت «ربات + اپلیکیشن» انتخاب شد؛ برای ثبت نهایی دکمه ذخیره را بزنید 🔔"
+          : "حالت «فقط ربات تلگرام» انتخاب شد؛ برای ثبت نهایی دکمه ذخیره را بزنید 🤖";
+        showToast(msg, 2800);
+      });
+    });
+
+    // Wire 1-time Bot Link Code redemption
+    document.getElementById("bot-link-submit-btn")?.addEventListener("click", () =>
+      withLoadingButton("bot-link-submit-btn", "⏳ در حال بررسی کد و اتصال به ربات...", "⏳ در حال اتصال...", async () => {
+        const code = (document.getElementById("bot-link-code-input")?.value || "").trim();
+        if (code.length < 4) return showToast("کد اتصال را از دستور /app ربات وارد کنید ⚠️");
+        const res = await apiCall("POST", {
+          action: "link_bot_code",
+          code,
+          device_id: getDeviceId(),
+        });
+        if (res.ok && res.authToken) {
+          urlAuth = res.authToken;
+          localStorage.setItem("tc_auth", urlAuth);
+          sessionStorage.setItem("tc_auth", urlAuth);
+          document.getElementById("bot-link-code-input").value = "";
+          playAlertBeep();
+          showToast("حساب اپ با ربات تلگرام یکی شد! 🎉");
+          await bootstrap();
+        } else {
+          showToast(res.error || "کد نامعتبر یا منقضی است ❌");
+        }
+      })
+    );
+
+    document.getElementById("bot-unlink-btn")?.addEventListener("click", () =>
+      withLoadingButton("bot-unlink-btn", "⏳ در حال جدا کردن حساب تلگرام...", "⏳ لطفاً صبر کنید...", async () => {
+        const res = await apiCall("POST", {
+          action: "unlink_bot",
+          device_id: getDeviceId(),
+        });
+        if (res.ok && res.authToken) {
+          urlAuth = res.authToken;
+          localStorage.setItem("tc_auth", urlAuth);
+          showToast("حساب به حالت مستقل اندروید برگشت");
+          await bootstrap();
+        } else {
+          showToast(res.error || "خطا در جدا کردن حساب ❌");
+        }
+      })
+    );
+
+    // Hero side-box shortcuts
+    document.getElementById("hero-session-box").addEventListener("click", () => {
+      document.querySelector('[data-tab="session"]').click();
+    });
+    document.getElementById("hero-next-box").addEventListener("click", () => {
+      document.querySelector('[data-tab="calendar"]').click();
+    });
+
+    // Mode chips
+    document.getElementById("mode-chips").querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => withLoadingButton(btn, "⏳ در حال دریافت اخبار این بازه...", null, async () => {
+        const mode = btn.getAttribute("data-mode");
+        document.getElementById("mode-chips").querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+        const rangeCard = document.getElementById("custom-range-card");
+        if (mode === "range") {
+          rangeCard.classList.remove("hidden");
+          showToast("تاریخ شروع و پایان را انتخاب و روی نمایش بزنید 📅");
+          return;
+        }
+        rangeCard.classList.add("hidden");
+        await loadEvents(mode);
+        showToast("لیست اخبار بروزرسانی شد ✅");
+      }));
+    });
+
+    document.getElementById("apply-range-btn").addEventListener("click", () =>
+      withLoadingButton("apply-range-btn", "⏳ در حال دریافت اخبار بازه انتخابی...", "⏳ ...", async () => {
+        const s = document.getElementById("range-start").value;
+        const e = document.getElementById("range-end").value;
+        if (!s || !e) return showToast("هر دو تاریخ را انتخاب کنید");
+        await loadEvents("range", s, e);
+        showToast("اخبار بازه انتخابی نمایش داده شد ✅");
+      })
+    );
+
+    document.getElementById("search-input").addEventListener("input", renderEvents);
+
+    document.getElementById("refresh-btn").addEventListener("click", () =>
+      withLoadingButton("refresh-btn", "⏳ در حال دریافت آخرین قیمت‌ها و اخبار...", null, async () => {
+        const icon = document.getElementById("refresh-icon");
+        icon.classList.add("spin-once");
+        try {
+          if (!state.readonly) await apiCall("POST", { action: "sync" });
+          await Promise.all([loadEvents(state.mode), loadPrices()]);
+          showToast("تمام قیمت‌ها و اخبار بروزرسانی شد ✅");
+        } finally {
+          icon.classList.remove("spin-once");
+        }
+      })
+    );
+
+    document.getElementById("price-enable-btn").addEventListener("click", () => {
+      state.user.price_enabled = !state.user.price_enabled;
+      renderPricesPanel();
+    });
+
+    document.getElementById("price-cat-chips").querySelectorAll("[data-pcat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.priceCat = btn.getAttribute("data-pcat");
+        state.quickSymbol = "";
+        const qj = document.getElementById("price-quick-jump");
+        if (qj) qj.value = "";
+        document.getElementById("price-cat-chips").querySelectorAll("[data-pcat]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderPricesPanel();
+      });
+    });
+
+    document.getElementById("price-quick-jump")?.addEventListener("change", (e) => {
+      state.quickSymbol = e.target.value || "";
+      if (state.quickSymbol) {
+        document.getElementById("price-cat-chips").querySelectorAll("[data-pcat]").forEach((b) => b.classList.remove("active"));
+      } else {
+        document.getElementById("price-cat-chips").querySelector(`[data-pcat="${state.priceCat}"]`)?.classList.add("active");
+      }
+      renderPricesPanel();
+    });
+
+    document.getElementById("price-search-input").addEventListener("input", renderPricesPanel);
+
+    document.getElementById("save-prices-btn").addEventListener("click", () =>
+      withLoadingButton("save-prices-btn", "⏳ در حال ذخیره تنظیمات قیمت...", "⏳ در حال ذخیره...", async () => {
+        if (state.readonly) return showToast("لطفاً یک بار /start بزنید و مینی‌اپ را باز کنید");
+        const res = await apiCall("POST", {
+          action: "save_price_settings",
+          price_enabled: state.user.price_enabled,
+          price_interval_hours: Number(document.getElementById("price-interval-sel").value),
+          price_notify_mode: document.getElementById("price-mode-sel").value,
+          price_symbols: state.user.price_symbols,
+        });
+        if (res.ok) {
+          state.user = res.user;
+          renderPricesPanel();
+          showToast("تنظیمات قیمت ذخیره و همگام شد ✅");
+        } else {
+          showToast("خطا در ذخیره تنظیمات قیمت");
+        }
+      })
+    );
+
+    document.getElementById("send-prices-now-btn").addEventListener("click", () =>
+      withLoadingButton("send-prices-now-btn", "⏳ در حال ارسال قیمت‌ها به ربات...", "⏳ در حال ارسال...", async () => {
+        if (state.readonly) return showToast("لطفاً یک بار /start بزنید و مینی‌اپ را باز کنید");
+        const res = await apiCall("POST", { action: "send_prices_now" });
+        showToast(res.ok ? "قیمت‌ها به چت ربات ارسال شد ✅" : (res.error || "اول حداقل یک نماد انتخاب یا ربات را متصل کنید ⚠️"));
+      })
+    );
+
+    document.getElementById("sess-enable-btn").addEventListener("click", () => {
+      state.user.session_enabled = !state.user.session_enabled;
+      renderSessionForm();
+    });
+
+    document.getElementById("set-daily-toggle").addEventListener("click", () => {
+      state.user.daily_enabled = !state.user.daily_enabled;
+      renderSettingsForm();
+    });
+
+    document.getElementById("set-rem-toggle").addEventListener("click", () => {
+      state.user.reminder_enabled = !state.user.reminder_enabled;
+      renderSettingsForm();
+    });
+
+    document.getElementById("set-actual-toggle").addEventListener("click", () => {
+      state.user.actual_alerts_enabled = !(state.user.actual_alerts_enabled !== false);
+      renderSettingsForm();
+    });
+
+    document.getElementById("alert-symbol-sel").addEventListener("change", updateAlertTargetLabel);
+
+    document.getElementById("add-price-alert-btn").addEventListener("click", () =>
+      withLoadingButton("add-price-alert-btn", "⏳ در حال ثبت هشدار قیمت...", "⏳ در حال ثبت...", async () => {
+        if (state.readonly) return showToast("لطفاً یک بار /start بزنید و مینی‌اپ را باز کنید");
+        const symbolId = document.getElementById("alert-symbol-sel").value;
+        const condition = document.getElementById("alert-cond-sel").value;
+        const targetPrice = Number(document.getElementById("alert-target-input").value);
+        if (!symbolId || !Number.isFinite(targetPrice) || targetPrice <= 0) {
+          return showToast("لطفاً عدد قیمت هدف معتبر وارد کنید ⚠️");
+        }
+        const res = await apiCall("POST", {
+          action: "create_price_alert",
+          symbol_id: symbolId,
+          condition,
+          target_price: targetPrice,
+        });
+        if (res.ok) {
+          state.priceAlerts = res.priceAlerts || [];
+          document.getElementById("alert-target-input").value = "";
+          renderPriceAlertsPanel();
+          showToast("هشدار قیمت ثبت و همگام شد 🎯");
+        } else {
+          showToast(res.error || "خطا در ثبت هشدار");
+        }
+      })
+    );
+
+    document.getElementById("curr-all-btn").addEventListener("click", () => {
+      state.user.currencies = [...CURRENCIES];
+      renderSettingsForm();
+      renderEvents();
+    });
+    document.getElementById("curr-majors-btn").addEventListener("click", () => {
+      state.user.currencies = ["USD","EUR","GBP","JPY","CHF"];
+      renderSettingsForm();
+      renderEvents();
+    });
+    document.getElementById("curr-none-btn").addEventListener("click", () => {
+      state.user.currencies = [];
+      renderSettingsForm();
+      renderEvents();
+    });
+
+    document.getElementById("imp-high-btn").addEventListener("click", () => {
+      state.user.impacts = ["High"];
+      renderSettingsForm();
+      renderEvents();
+    });
+    document.getElementById("imp-hm-btn").addEventListener("click", () => {
+      state.user.impacts = ["High","Medium"];
+      renderSettingsForm();
+      renderEvents();
+    });
+    document.getElementById("imp-all-btn").addEventListener("click", () => {
+      state.user.impacts = ["High","Medium","Low","Holiday"];
+      renderSettingsForm();
+      renderEvents();
+    });
+
+    document.getElementById("send-daily-now-btn").addEventListener("click", () =>
+      withLoadingButton("send-daily-now-btn", "⏳ در حال ارسال گزارش امروز به تلگرام...", "⏳ در حال ارسال...", async () => {
+        if (state.readonly) return showToast("لطفاً مینی‌اپ را از داخل ربات باز کنید");
+        const res = await apiCall("POST", { action: "send_daily_now" });
+        showToast(res.ok ? "گزارش امروز به چت ربات ارسال شد ✅" : (res.error || "خطا در ارسال گزارش"));
+      })
+    );
+
+    document.getElementById("save-session-btn").addEventListener("click", () =>
+      withLoadingButton("save-session-btn", "⏳ در حال ذخیره تنظیمات سشن...", "⏳ در حال ذخیره...", async () => {
+        if (state.readonly) return showToast("لطفاً یک بار /start بزنید و مینی‌اپ را باز کنید");
+        const res = await apiCall("POST", {
+          action: "save_session",
+          session_enabled: state.user.session_enabled,
+          session_name: document.getElementById("sess-name").value,
+          session_start: document.getElementById("sess-start").value,
+          session_end: document.getElementById("sess-end").value,
+          session_pre_start_min: Number(document.getElementById("sess-pre-start").value),
+          session_pre_end_min: Number(document.getElementById("sess-pre-end").value),
+          session_days: state.user.session_days,
+        });
+        if (res.ok) {
+          state.user = res.user;
+          state.sessionRuntime = res.sessionRuntime;
+          renderHero();
+          showToast("سشن ذخیره و همگام شد ✅");
+        } else {
+          showToast("خطا در ذخیره سشن");
+        }
+      })
+    );
+
+    document.getElementById("save-settings-btn").addEventListener("click", () =>
+      withLoadingButton("save-settings-btn", "⏳ در حال ذخیره تنظیمات و همگام‌سازی...", "⏳ در حال ذخیره...", async () => {
+        if (state.readonly) return showToast("لطفاً یک بار /start بزنید و مینی‌اپ را باز کنید");
+        const res = await apiCall("POST", {
+          action: "save_settings",
+          currencies: state.user.currencies,
+          impacts: state.user.impacts,
+          daily_enabled: state.user.daily_enabled,
+          daily_time: document.getElementById("set-daily-time").value,
+          reminder_enabled: state.user.reminder_enabled,
+          reminder_minutes: Number(document.getElementById("set-rem-min").value),
+          actual_alerts_enabled: state.user.actual_alerts_enabled !== false,
+          timezone: document.getElementById("set-timezone").value,
+          notify_channel: state.user.notify_channel || "bot",
+        });
+        if (res.ok) {
+          state.user = res.user;
+          updateClock();
+          renderEvents();
+          renderSettingsForm();
+          showToast("تنظیمات ذخیره و همگام شد ✅");
+        } else {
+          showToast("خطا در ذخیره تنظیمات");
+        }
+      })
+    );
+
+    // Init default date pickers
+    const todayIso = new Date().toISOString().slice(0, 10);
+    document.getElementById("range-start").value = todayIso;
+    document.getElementById("range-end").value = todayIso;
+
+    bootstrap();
+  </script>
+</body>
+</html>

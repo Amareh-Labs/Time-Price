@@ -1,0 +1,51 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace "com.timeprice.app"
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.timeprice.app"
+        minSdk 23
+        targetSdk 34
+        versionCode 5
+        versionName "1.0.4"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    signingConfigs {
+        release {
+            def ksPropsFile = rootProject.file("keystore.properties")
+            if (ksPropsFile.exists()) {
+                def ksProps = new Properties()
+                ksProps.load(new FileInputStream(ksPropsFile))
+                storeFile file(ksProps.getProperty("storeFile", "../../timeprice_release.jks"))
+                storePassword ksProps.getProperty("storePassword")
+                keyAlias ksProps.getProperty("keyAlias", "timeprice")
+                keyPassword ksProps.getProperty("keyPassword")
+            } else if (System.getenv("TP_KEYSTORE_PASSWORD")) {
+                storeFile file(System.getenv("TP_KEYSTORE_PATH") ?: "../../timeprice_release.jks")
+                storePassword System.getenv("TP_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("TP_KEYSTORE_ALIAS") ?: "timeprice"
+                keyPassword System.getenv("TP_KEY_PASSWORD") ?: System.getenv("TP_KEYSTORE_PASSWORD")
+            }
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:1.6.1"
+    implementation "androidx.webkit:webkit:1.9.0"
+}

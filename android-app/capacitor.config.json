@@ -1,0 +1,12 @@
+{
+  "appId": "com.timeprice.app",
+  "appName": "Time Price",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#090d0a"
+  }
+}
