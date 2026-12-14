@@ -33,16 +33,3 @@
 2. در اپلیکیشن **Time Price** وارد تب **«⚙️ تنظیمات»** شوید.
 3. برای همگام‌سازی لیست قیمت‌ها، سشن و هشدارها با تلگرام، کد یک‌بارمصرف را از `/app` در ربات گرفته و در بخش کد اتصال وارد کنید.
 
-## معماری و ساختار مخزن
-
-- `android-app/` — پوسته بومی اندروید (`Java` + `WebViewAssetLoader` + Notification Channel و پل ارتباطی بومی)
-- `mini-app/` — رابط کاربری واکنش‌گرا و شیشه‌ای (`Time Price` Web / Mini App / Android UI)
-- `supabase/functions/` — توابع Edge Functions (`telegram-webhook`, `cron-worker`, `mini-app`) و ماژول‌های مشترک
-- `supabase/migrations/` — اسکیمای دیتابیس PostgreSQL و کش اشتراکی قیمت‌ها
-- `scripts/` & `tests/` — اسکریپت‌های استقرار، بررسی سلامت سرور و تست‌های قرارداد
-
----
-
-<div align="center">
-Built with precision by <strong>Amareh Labs</strong> • <a href="https://github.com/Amareh-Labs">GitHub</a> • <a href="https://t.me/Amareh_Labs">Telegram</a>
-</div>
